@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zoom classroom</title>
+    <style>
+      [hidden] { display: none !important; }
+      html, body { margin: 0; height: 100%; background: #000; color: #fff;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+      /*
+       * Zoom's Client View mounts itself into a plain <div id="zmmtg-root"> that it
+       * appends to <body>. Its own stylesheet declares that div as
+       * `position: fixed; top: 0; left: 0` with NO z-index, so any fixed layer of
+       * ours competes with a rendering meeting for the same pixels. Zoom's
+       * troubleshooting guide ("Black Screen After Join — UI Hidden Behind App")
+       * prescribes this exact override, and it is the reason a blank screen here
+       * must never be read as "the media engine stalled".
+       */
+      #zmmtg-root {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 9999 !important;
+      }
+
+      /*
+       * Invitation surfaces Zoom options do not close. The caret beside the
+       * Participants button opens a menu with Invite... and Copy invite link
+       * (the latter copies the https://zoom.us/j/<mn>?pwd=<pwd> URL); 6.10.5
+       * renders it without consulting disableInvite, showInviteFunction,
+       * isHippaPrivacy, meetingInfo or the role. The caret is an absolutely
+       * positioned 20x24px sub-toggle and its menu mounts only once clicked,
+       * so hiding it removes the menu alone: the Participants button, the
+       * participant list, chat, sharing and audio/video are untouched. Cost:
+       * the host loses this menu's Host tools shortcut, still available inside
+       * the Participants panel. The last selector is a backstop for the
+       * Invite-link row of the Meeting-information panel.
+       */
+      #zmmtg-root .footer-participants-button__toggle-button,
+      #zmmtg-root #footer-participants-button-dropdown,
+      #zmmtg-root .footer-participants-button__popup-menu,
+      #zmmtg-root .meeting-info-icon__meeting-url-row {
+        display: none !important;
+      }
+
+      /* Below the SDK on purpose: this is a cold-boot notice, never a cover. */
+      #boot { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 8px; text-align: center;
+        padding: 24px; font-size: 14px; line-height: 1.4; }
+      /* A failure must stay readable even though the SDK's own root sits at 9999. */
+      #boot[data-state="error"] { z-index: 10000; background: rgba(0, 0, 0, 0.92); }
+      #boot-title { font-weight: 600; }
+      #boot-detail { color: #b3b3b3; max-width: 32rem; }
+      .spinner { width: 20px; height: 20px; border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.25); border-top-color: #fff;
+        animation: spin 0.8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      #retry { margin-top: 8px; padding: 6px 14px; border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.35); background: transparent;
+        color: #fff; font: inherit; cursor: pointer; }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    </style>
+
+    <!--
+      Zoom's official 6.10.5 Client View is distributed as an ES module that
+      imports React, ReactDOM and ReactDOM/client as bare specifiers. Mapping
+      them to esm.sh pins React 18.3.1 for the SDK (the app itself runs React 19,
+      which the SDK cannot use) and keeps the whole SDK out of our bundle.
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1",
+          "react-dom": "https://esm.sh/react-dom@18.3.1?deps=react@18.3.1",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="boot" role="status">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="boot-title">Connecting to the classroom…</p>
+      <p id="boot-detail"></p>
+      <button id="retry" type="button" hidden>Try again</button>
+    </div>
+
+    <script>
+      /*
+       * Same-origin iframe host for Zoom's Client View.
+       *
+       * The SDK is loaded as Zoom's own ES module (`esm/client-view.es.min.js`)
+       * so it never resolves the app's React 19 and never uses the UMD bundle.
+       * The UMD build (`zoom-meeting-<version>.min.js`) resolves its lazy chunks
+       * against a webpack publicPath of "" — i.e. against THIS origin — so its
+       * media engine asked for `/zoom/557.<hash>.js`, got our 404 page and sat
+       * on "Loading chunk 557" forever. The ES module is a single self-contained
+       * `av-config.mjs` with no lazy chunks, which removes that failure mode.
+       *
+       * The parent posts the single-use grant; this page starts the Client View
+       * and reports status back over postMessage. No credential touches storage,
+       * the URL or the parent DOM.
+       */
+      (function () {
+        var JOIN_TYPE = "smart-revision:zoom:join";
+        var EVENT_TYPE = "smart-revision:zoom:event";
+        var SDK_VERSION = "6.10.5";
+        var ASSET_ROOT = "https://source.zoom.us/" + SDK_VERSION + "/lib";
+        var CONNECTING_NOTICE_MS = 60000;
+        // If the ES module has not installed itself by then, the CDN, the import
+        // map or a CSP is blocking it; say so instead of spinning forever.
+        var SDK_LOAD_TIMEOUT_MS = 30000;
+
+        // `?debug=1` on this page, or `{debug: true}` in the parent's grant
+        // message, turns on Zoom's own verbose logging plus the transport probe.
+        var DEBUG = /[?&]debug=1(&|$)/.test(window.location.search);
+
+        var boot = document.getElementById("boot");
+        var spinner = boot.querySelector(".spinner");
+        var title = document.getElementById("boot-title");
+        var detail = document.getElementById("boot-detail");
+        var retry = document.getElementById("retry");
+        var started = false;
+        var ready = false;
+        var joined = false;
+        var debugEnabled = DEBUG;
+        var watchdog = null;
+        var sdkTimer = null;
+        var pendingGrant = null;
+
+        retry.addEventListener("click", function () {
+          window.location.reload();
+        });
+
+        var sdk = null;
+        var sdkReady = false;
+
+        try {
+          // SharedArrayBuffer is a performance nicety for Zoom — its docs say it
+          // is "not required for the SDK to function" — so isolation is logged
+          // for diagnosis only and never relied on.
+          console.info(
+            "[zoom] sdk=" + SDK_VERSION,
+            "crossOriginIsolated=" + self.crossOriginIsolated,
+          );
+        } catch (err) {
+          /* console may be unavailable */
+        }
+
+        // Zoom's ES module installs itself through this hook (see the module
+        // script at the end of <body>). If it never arrives, the CDN, the import
+        // map or a CSP blocked it — say so instead of spinning forever.
+        window.__zoomSdkReady = function (ZoomMtg) {
+          if (sdkReady) return;
+          sdkReady = true;
+          sdk = ZoomMtg;
+          if (sdkTimer) { clearTimeout(sdkTimer); sdkTimer = null; }
+          console.info("[zoom] client-view ES module ready");
+          startPending();
+        };
+
+        sdkTimer = setTimeout(function () {
+          if (sdkReady) return;
+          showError(
+            "The Zoom SDK could not be loaded from source.zoom.us. Check the " +
+              "network or a content blocker, then try again.",
+          );
+        }, SDK_LOAD_TIMEOUT_MS);
+
+        // A module blocked by a CSP or an offline import map fails silently, so
+        // the error is surfaced rather than leaving the spinner running.
+        window.addEventListener(
+          "error",
+          function (event) {
+            var target = event && event.target;
+            if (target && target.tagName === "SCRIPT" && target.type === "module") {
+              showError(
+                "The Zoom SDK module failed to load: " + (target.src || "import map"),
+              );
+            }
+          },
+          true,
+        );
+
+        function post(payload) {
+          payload.type = EVENT_TYPE;
+          try {
+            window.parent.postMessage(payload, window.location.origin);
+          } catch (err) {
+            /* the parent may already be gone */
+          }
+        }
+
+        // Keep the boot text and the parent overlay in sync: a human-readable
+        // status is also forwarded so the parent never shows a silent spinner
+        // while Zoom's media engine is still starting.
+        function setDetail(text) {
+          detail.textContent = text;
+          post({ status: "progress", message: text });
+        }
+
+        function showError(message) {
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+          boot.dataset.state = "error";
+          boot.hidden = false;
+          if (spinner) spinner.hidden = true;
+          title.textContent = "We could not open the classroom";
+          detail.textContent = message || "The classroom could not be loaded.";
+          // One last data point for whoever is reading the console: was Zoom's
+          // media CDN reachable from this network at all?
+          probeMediaAsset();
+          // Re-rendering the SDK page re-runs the whole bootstrap, including a
+          // fresh grant from the parent, so a transient CDN or device failure is
+          // recoverable without closing the classroom.
+          retry.hidden = false;
+          post({ status: "error", message: message || "The classroom could not be loaded." });
+        }
+
+        function hideBoot() {
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+          boot.hidden = true;
+        }
+
+        // The SDK controls the viewport from here. Reporting it immediately lets
+        // the parent drop its own opaque overlay: a participant waiting for the
+        // host never reaches "InMeeting", so waiting for that signal used to hide
+        // a live, rendering meeting behind a "Connecting…" panel indefinitely.
+        function markReady() {
+          if (ready || joined) return;
+          ready = true;
+          post({ status: "ready" });
+          if (debugEnabled) probeMediaAsset();
+        }
+
+        function markJoined() {
+          if (joined) return;
+          joined = true;
+          hideBoot();
+          post({ status: "joined" });
+          reportInviteSurfaces();
+        }
+
+        // Debug-only audit of the invitation surfaces once a meeting is really
+        // joined: the stylesheet closes the one menu Zoom does not gate, so name
+        // what is still on screen instead of letting a renamed class re-open it
+        // silently. Only presence flags are logged, never a number or a link.
+        function reportInviteSurfaces() {
+          if (!debugEnabled) return;
+          setTimeout(function () {
+            var shown = function (el) {
+              return Boolean(el && el.getClientRects().length > 0);
+            };
+            var caret = document.querySelector(".footer-participants-button__toggle-button");
+            var inviteRow = document.querySelector(".meeting-info-icon__meeting-url-row");
+            var inviteTab = document.querySelector(".invite-window__tab");
+            console.info(
+              "[zoom] invite surfaces: participants-caret=" +
+                (shown(caret) ? "VISIBLE" : "hidden") +
+                " info-invite-row=" +
+                (shown(inviteRow) ? "VISIBLE" : "hidden") +
+                " invite-dialog=" +
+                (shown(inviteTab) ? "VISIBLE" : "hidden"),
+            );
+          }, 2000);
+        }
+
+        // Zoom reports lifecycle transitions here. A confirmed "InMeeting" is the
+        // authoritative joined signal, so a slow cold boot never trips the timer;
+        // a failed join is surfaced immediately instead of waiting for the timeout.
+        function onMeetingStatus(status) {
+          var value = typeof status === "string" ? status : status && status.status;
+          if (value === "InMeeting") {
+            markJoined();
+          } else if (value === "JoiningMeeting") {
+            // Past this point the SDK owns the viewport, even if the join is still
+            // settling (a participant in the waiting room never sees InMeeting).
+            markReady();
+            if (!joined) setDetail("Loading meeting media…");
+          } else if (value === "FailJoinMeeting" || value === "ExitingMeeting") {
+            showError("Zoom reported " + value + ". The meeting may not be open yet.");
+          }
+        }
+
+        function describe(err, fallback) {
+          if (!err) return fallback;
+          if (typeof err === "string") return err;
+          if (err.type) {
+            return err.errorCode != null ? err.type + " (" + err.errorCode + ")" : err.type;
+          }
+          if (err.reason) return err.reason;
+          if (err.errorMessage) {
+            return err.errorCode != null
+              ? err.errorMessage + " (" + err.errorCode + ")"
+              : err.errorMessage;
+          }
+          if (err.errorCode != null) return "Zoom error " + err.errorCode;
+          try {
+            var json = JSON.stringify(err);
+            if (json && json !== "{}") return json;
+          } catch (e) {
+            /* not serialisable */
+          }
+          return fallback;
+        }
+
+        // A student who arrives before the tutor opened the room gets Zoom's own
+        // refusal ("meeting has not started"). Say what that means for them, so the
+        // Try again button has an obvious cause and an obvious moment to work.
+        function joinFailureMessage(err) {
+          var message = describe(err, "The classroom could not be joined.");
+          if (/not\s*(been\s*)?started|waiting for (the )?host|not open/i.test(message)) {
+            return (
+              message +
+              " Your tutor has not started this lesson yet: keep this page open and press Try again in a moment."
+            );
+          }
+          return message;
+        }
+
+        // -------------------------------------------------------------- diagnostics
+        // Answers "is this token shaped the way we think it is?" without printing
+        // the token: claims are decoded in memory and only presence flags, the
+        // role, the media mode and the expiry maths are logged — never `mn`, never
+        // a signature, never the ZAK.
+        function decodeClaims(signature) {
+          try {
+            var segment = String(signature || "").split(".")[1];
+            if (!segment) return null;
+            var padded = segment.replace(/-/g, "+").replace(/_/g, "/");
+            while (padded.length % 4) padded += "=";
+            return JSON.parse(atob(padded));
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function reportDiagnostics(grant) {
+          var claims = decodeClaims(grant.signature);
+          var now = Math.floor(Date.now() / 1000);
+          console.info(
+            "[zoom] signature:",
+            claims
+              ? {
+                  has_video_webrtc_mode: "video_webrtc_mode" in claims,
+                  video_webrtc_mode: claims.video_webrtc_mode,
+                  has_audio_webrtc_mode: "audio_webrtc_mode" in claims,
+                  role: claims.role,
+                  mn_present: Boolean(claims.mn),
+                  zak_present: Boolean(claims.zak),
+                  expiry_valid: typeof claims.exp === "number" && claims.exp > now,
+                  exp_minus_iat_seconds:
+                    typeof claims.iat === "number" && typeof claims.exp === "number"
+                      ? claims.exp - claims.iat
+                      : null,
+                }
+              : "unreadable",
+          );
+          var devices = navigator.mediaDevices;
+          console.info(
+            "[zoom] mediaDevices=" + Boolean(devices),
+            "getUserMedia=" + Boolean(devices && devices.getUserMedia),
+            "crossOriginIsolated=" + Boolean(self.crossOriginIsolated),
+          );
+        }
+
+        // Cheap reachability check for the one asset the WASM/SFU engine needs.
+        // A WebRTC join never requests it, so a failure here means this network
+        // blocks Zoom's media CDN before the socket probe is even attempted.
+        function probeMediaAsset() {
+          try {
+            fetch(ASSET_ROOT + "/av/wmsc.min.js", {
+              method: "HEAD",
+              mode: "cors",
+              cache: "no-store",
+            })
+              .then(function (response) {
+                console.info("[zoom] lib/av/wmsc.min.js -> " + response.status);
+              })
+              .catch(function (err) {
+                console.info(
+                  "[zoom] lib/av/wmsc.min.js unreachable: " + describe(err, "blocked"),
+                );
+              });
+          } catch (err) {
+            /* fetch may be unavailable; the probe is optional */
+          }
+        }
+
+        // A grant can arrive before the ES module has finished evaluating, so the
+        // two are joined here instead of assuming an order.
+        function startPending() {
+          if (started || !sdk || !pendingGrant) return;
+          started = true;
+          start(pendingGrant);
+        }
+
+        function start(grant) {
+          reportDiagnostics(grant);
+          try {
+            sdk.setZoomJSLib(ASSET_ROOT, "/av");
+            sdk.preLoadWasm();
+            sdk.prepareWebSDK();
+          } catch (err) {
+            showError(describe(err, "The Zoom Meeting SDK could not be prepared."));
+            return;
+          }
+
+          try {
+            if (typeof sdk.on === "function") {
+              sdk.on("meetingStatus", onMeetingStatus);
+            }
+          } catch (err) {
+            /* the status event is optional; the join callbacks still drive state */
+          }
+
+          // Soft notice only. A cold boot of Zoom's WASM/AV media engine (or a
+          // tutor who has not started the meeting yet) can legitimately take a
+          // long time, so the attempt is never torn down on a timer. Instead we
+          // keep waiting and say what is happening; Zoom's own events
+          // (InMeeting / FailJoinMeeting / join.error) stay authoritative.
+          //
+          // Armed BEFORE init: if the SDK stalls while booting its media engine,
+          // init.success never fires and this notice is the only signal the user
+          // would otherwise get.
+          watchdog = setTimeout(function () {
+            if (!joined) {
+              setDetail(
+                "Still connecting… make sure your tutor has started the meeting and " +
+                  "that camera and microphone access is allowed.",
+              );
+            }
+          }, CONNECTING_NOTICE_MS);
+
+          // Options match Zoom's own 6.10.5 Client View sample. `patchJsMedia`
+          // is deliberately absent: the sample does not use it for Client View,
+          // and it monkey-patches the media APIs the engine is booting.
+          sdk.init({
+            leaveUrl: window.location.origin + "/zoom/left.html",
+            leaveRedirect: true,
+            // Only ask Zoom to enforce CORP when the page really is isolated;
+            // otherwise it would block its own cross-origin CDN assets.
+            disableCORP: !self.crossOriginIsolated,
+            // Zoom's verbose SDK log. Off unless the classroom was opened with
+            // ?debug=1: it narrates every ICE and media-engine transition.
+            debug: debugEnabled,
+            // Meeting-information hardening, expressed only through documented
+            // Client View init options, verified against the 6.10.5 bundles:
+            // - disableInvite is read. zoommtgMain.mjs seeds
+            //   showInviteFunction: !disableInvite, and main-client.mjs hides
+            //   the Participants-panel Invite buttons, the invite entry in the
+            //   participant more menus and the Invite-link row on it.
+            // - meetingInfo is read. It becomes userMeetingInfo, which gates
+            //   every Meeting-information row. Zoom documents the default as
+            //   topic, host, mn, pwd, telPwd, invite, participant, dc, enctype
+            //   and report (the rows to show), so this subset drops the meeting
+            //   number, the passcode, the phone password and the invitation row
+            //   for every role, the host included.
+            // - showMeetingHeader is inert in 6.10.5: it is declared, echoed and
+            //   reduced into meetingUI, but no component reads it. Kept because
+            //   it is documented and harmless.
+            showMeetingHeader: false,
+            disableInvite: true,
+            disableCallOut: true,
+            meetingInfo: ["topic", "host"],
+            success: function () {
+              // The client view is mounted and rendering now, so the parent must
+              // drop its overlay here — not when the join callback lands, which a
+              // participant waiting for the host may never see.
+              markReady();
+              sdk.join({
+                signature: grant.signature,
+                sdkKey: grant.sdkKey,
+                meetingNumber: grant.meetingNumber,
+                userName: grant.userName,
+                passWord: grant.password || "",
+                zak: grant.zak || undefined,
+                success: function () {
+                  markJoined();
+                },
+                error: function (err) {
+                  showError(joinFailureMessage(err));
+                },
+              });
+            },
+            error: function (err) {
+              showError(describe(err, "The classroom could not be opened."));
+            },
+          });
+        }
+
+        window.addEventListener("message", function (event) {
+          if (event.origin !== window.location.origin) return;
+          var data = event.data;
+          if (!data || data.type !== JOIN_TYPE || started || pendingGrant) return;
+          if (
+            !data.grant ||
+            !data.grant.signature ||
+            !data.grant.sdkKey ||
+            !data.grant.meetingNumber
+          ) {
+            showError("This classroom is missing its Zoom credentials.");
+            return;
+          }
+          if (data.debug) debugEnabled = true;
+          pendingGrant = data.grant;
+          startPending();
+        });
+      })();
+    </script>
+
+    <!--
+      Zoom's Client View, loaded exactly as Zoom's own 6.10.5 sample does it: an
+      ES module plus the import map in <head>, which pins React 18.3.1 for the
+      SDK only. Nothing here is bundled, so the app's React 19 can never be
+      resolved by the SDK, and there is no UMD chunk loader left to mis-resolve
+      `chunk 557` against this origin.
+    -->
+    <script type="module">
+      import { ZoomMtg } from "https://source.zoom.us/6.10.5/esm/client-view.es.min.js";
+      window.__zoomSdkReady(ZoomMtg);
+    </script>
+  </body>
+</html>

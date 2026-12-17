@@ -1,0 +1,108 @@
+/** Centralised TanStack Query keys so invalidation stays predictable. */
+
+export type ListParams = Record<string, string | number | boolean | undefined>;
+
+export const queryKeys = {
+  dashboard: ["dashboard"] as const,
+  profile: ["profile"] as const,
+  studentProfile: ["student-profile"] as const,
+  tutorProfile: ["tutor-profile"] as const,
+  roles: ["roles"] as const,
+  users: (params: ListParams = {}) => ["users", params] as const,
+  tutors: (params: ListParams = {}) => ["tutors", params] as const,
+  subjects: (params: ListParams = {}) => ["subjects", params] as const,
+  subjectOptions: ["subject-options"] as const,
+  levels: (params: ListParams = {}) => ["levels", params] as const,
+  topics: (params: ListParams = {}) => ["topics", params] as const,
+  assignments: (params: ListParams = {}) => ["assignments", params] as const,
+  resources: (params: ListParams = {}) => ["resources", params] as const,
+  resource: (id: string) => ["resource", id] as const,
+  library: (params: ListParams = {}) => ["library", params] as const,
+  libraryItem: (id: string) => ["library-item", id] as const,
+  libraryStorage: ["library-storage"] as const,
+  whiteboards: (params: ListParams = {}) => ["whiteboards", params] as const,
+  whiteboard: (id: string) => ["whiteboard", id] as const,
+  activity: (params: ListParams = {}) => ["activity", params] as const,
+  plans: (params: ListParams = {}) => ["plans", params] as const,
+  plan: (id: string) => ["plan", id] as const,
+  billingCatalog: ["billing-catalog"] as const,
+  billingConfiguration: ["billing-configuration"] as const,
+  billingQuote: (subjectIds: string[]) => ["billing-quote", subjectIds] as const,
+  mySubscription: ["my-subscription"] as const,
+  subscriptions: (params: ListParams = {}) => ["subscriptions", params] as const,
+  subscription: (id: string) => ["subscription", id] as const,
+  invoices: (params: ListParams = {}) => ["invoices", params] as const,
+  invoice: (id: string) => ["invoice", id] as const,
+  payments: (params: ListParams = {}) => ["payments", params] as const,
+  paymentStatus: (id: string) => ["payment-status", id] as const,
+  paymentReceipt: (id: string) => ["payment-receipt", id] as const,
+  classes: (params: ListParams = {}) => ["classes", params] as const,
+  onlineClass: (id: string) => ["online-class", id] as const,
+  classRoster: (id: string) => ["class-roster", id] as const,
+  classMaterials: (id: string) => ["class-materials", id] as const,
+  classComments: (id: string) => ["class-comments", id] as const,
+  classRecording: (id: string) => ["class-recording", id] as const,
+  classCommentsFeed: (params: ListParams = {}) => ["class-comments", "feed", params] as const,
+  myComments: ["class-comments", "mine"] as const,
+  classCommentSummary: ["class-comments", "summary"] as const,
+  classMeetingAttendance: (id: string) => ["class-meeting-attendance", id] as const,
+  zoomStatus: ["zoom-status"] as const,
+  questions: (params: ListParams = {}) => ["questions", params] as const,
+  question: (id: string) => ["question", id] as const,
+  questionParts: (id: string) => ["question-parts", id] as const,
+  questionCriteria: (id: string) => ["question-criteria", id] as const,
+  assessments: (params: ListParams = {}) => ["assessments", params] as const,
+  assessment: (id: string) => ["assessment", id] as const,
+  assessmentVersions: (id: string) => ["assessment-versions", id] as const,
+  assessmentAnalytics: (id: string) => ["assessment-analytics", id] as const,
+  assessmentSubmissions: (id: string, params: ListParams = {}) =>
+    ["assessment-submissions", id, params] as const,
+  attempts: (params: ListParams = {}) => ["attempts", params] as const,
+  attempt: (id: string) => ["attempt", id] as const,
+  results: (params: ListParams = {}) => ["results", params] as const,
+  result: (assessmentId: string) => ["result", assessmentId] as const,
+  markingQueue: (params: ListParams = {}) => ["marking-queue", params] as const,
+  markingSummary: ["marking-summary"] as const,
+  markingWorkspace: (attemptId: string) => ["marking-workspace", attemptId] as const,
+  markingAnnotations: (attemptId: string) => ["marking-annotations", attemptId] as const,
+  pastPapers: (params: ListParams = {}) => ["past-papers", params] as const,
+  pastPaper: (id: string) => ["past-paper", id] as const,
+  notifications: (params: ListParams = {}) => ["notifications", params] as const,
+  notificationsUnread: ["notifications-unread"] as const,
+  notificationPreferences: ["notification-preferences"] as const,
+  uploadConfig: ["upload-config"] as const,
+  financialSummary: (params: ListParams = {}) => ["financial-summary", params] as const,
+  partPaymentReport: (params: ListParams = {}) => ["part-payment-report", params] as const,
+  trials: (params: ListParams = {}) => ["trials", params] as const,
+  trial: (id: string) => ["trial", id] as const,
+  timetableOptions: ["timetable-options"] as const,
+  teachingDays: ["teaching-days"] as const,
+  terms: (params: ListParams = {}) => ["timetable-terms", params] as const,
+  timeSlots: (params: ListParams = {}) => ["time-slots", params] as const,
+  classrooms: (params: ListParams = {}) => ["classrooms", params] as const,
+  classSubjects: (params: ListParams = {}) => ["class-subjects", params] as const,
+  teachingAssignments: (params: ListParams = {}) => ["teaching-assignments", params] as const,
+  timetables: (params: ListParams = {}) => ["timetables", params] as const,
+  timetable: (id: string) => ["timetable", id] as const,
+  timetablePreview: (id: string) => ["timetable-preview", id] as const,
+  timetableValidation: (id: string) => ["timetable-validation", id] as const,
+  timetableVersions: (id: string) => ["timetable-versions", id] as const,
+  timetableChanges: (id: string, params: ListParams = {}) =>
+    ["timetable-changes", id, params] as const,
+  myTimetable: ["my-timetable"] as const,
+  myTimetableToday: ["my-timetable-today"] as const,
+  myTimetableUpcoming: ["my-timetable-upcoming"] as const,
+  classSchedule: (levelId: string, params: ListParams = {}) =>
+    ["class-schedule", levelId, params] as const,
+};
+
+/** Serialises filter objects into query strings, dropping empty values. */
+export function toQueryString(params: ListParams = {}): string {
+  const search = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === "") return;
+    search.set(key, String(value));
+  });
+  const encoded = search.toString();
+  return encoded ? `?${encoded}` : "";
+}
