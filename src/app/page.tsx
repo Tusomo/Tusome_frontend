@@ -4,6 +4,10 @@ import Link from "next/link";
 
 import { Brand } from "@/components/brand";
 import { HandwrittenUnderline } from "@/components/landing/handwritten-underline";
+import {
+  AnimatedMeadowTree,
+  GrassToSoilTransition,
+} from "@/components/landing/meadow-footer-scene";
 import { InteractiveCard, Reveal, TactilePill } from "@/components/landing/motion-primitives";
 import { RotatingRibbon } from "@/components/landing/rotating-ribbon";
 import { SiteHeader } from "@/components/landing/site-header";
@@ -370,32 +374,49 @@ function AudienceSection() {
 
 function ClosingCta() {
   return (
-    <section className="bg-[#EAF6ED] px-4 py-16 sm:px-6 sm:py-20">
-      <Reveal className="mx-auto flex w-full max-w-[1080px] flex-col items-start gap-4">
-        <h2 className="font-display text-4xl leading-[1.08] tracking-[0.01em] text-[#13502D] uppercase sm:text-[2.75rem]">
-          Start your first session today
-        </h2>
-        <HandwrittenUnderline />
-        <p className="max-w-xl text-base leading-relaxed text-[#264D36]">
-          Create an account, pick your subjects and your revision library is ready. Add a package
-          whenever you want more.
-        </p>
-        <SessionCtaActions />
-      </Reveal>
+    <section className="relative overflow-x-clip bg-[#EAF6ED] px-4 pt-16 pb-10 sm:px-6 sm:pt-20 sm:pb-12 lg:pt-24 lg:pb-14">
+      <div className="relative mx-auto flex w-full max-w-[1080px] flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+        <Reveal className="relative z-10 flex max-w-[560px] flex-col items-start gap-4 pb-2 md:pb-6">
+          <h2 className="font-display text-4xl leading-[1.08] tracking-[0.01em] text-[#13502D] uppercase sm:text-[2.75rem]">
+            Start your first session today
+          </h2>
+          <HandwrittenUnderline />
+          <p className="max-w-xl text-base leading-relaxed text-[#264D36]">
+            Create an account, pick your subjects and your revision library is ready. Add a package
+            whenever you want more.
+          </p>
+          <SessionCtaActions />
+        </Reveal>
+
+        {/* Animated tree rooted directly into the meadow grass below */}
+        <div className="relative z-20 -mb-16 ml-auto w-[240px] shrink-0 sm:-mb-20 sm:w-[300px] lg:-mb-[88px] lg:w-[350px]">
+          <AnimatedMeadowTree className="h-auto w-full" />
+        </div>
+      </div>
     </section>
   );
 }
 
 function SiteFooter() {
   return (
-    <div className="w-full">
-      {/* Grass strip above earth footer */}
-      <div
-        aria-hidden="true"
-        className="h-3.5 w-full border-t-[1.5px] border-[#13502D] bg-[#5BA838]"
-      />
-      <footer className="border-t-2 border-[#8A4011] bg-[#B85A1E] px-4 py-9 text-white sm:px-6 sm:py-10">
-        <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-6">
+    <div className="w-full bg-[#EAF6ED]">
+      {/* Animated grass blades transitioning into layered soil strata */}
+      <GrassToSoilTransition />
+
+      <footer className="relative overflow-hidden bg-gradient-to-b from-[#A9501A] via-[#9E4917] to-[#8C3F12] px-4 py-9 text-white sm:px-6 sm:py-10">
+        {/* Subtle organic soil texture speckles */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(54,22,4,0.45) 1.2px, transparent 1.2px), radial-gradient(rgba(255,214,170,0.28) 1px, transparent 1px)",
+            backgroundSize: "34px 34px, 52px 52px",
+            backgroundPosition: "0 0, 17px 21px",
+          }}
+        />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[1080px] flex-col gap-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="space-y-1.5">
               <Brand inverted className="text-[1.6rem]" />

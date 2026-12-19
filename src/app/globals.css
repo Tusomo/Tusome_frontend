@@ -195,7 +195,101 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sr-marquee-track {
-    animation: none;
+  .sr-marquee-track,
+  .sr-grass-sway-a,
+  .sr-grass-sway-b,
+  .sr-grass-sway-c,
+  .sr-tree-sway,
+  .sr-tree-canopy-a,
+  .sr-tree-canopy-b,
+  .sr-leaf-drift {
+    animation: none !important;
   }
+}
+
+@keyframes sr-grass-sway {
+  0%, 100% {
+    transform: skewX(0deg);
+  }
+  50% {
+    transform: skewX(4.5deg);
+  }
+}
+
+@keyframes sr-grass-sway-alt {
+  0%, 100% {
+    transform: skewX(2deg);
+  }
+  50% {
+    transform: skewX(-4deg);
+  }
+}
+
+@keyframes sr-tree-sway {
+  0%, 100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(1.1deg);
+  }
+}
+
+@keyframes sr-tree-canopy {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.6deg) translateY(-2px);
+  }
+}
+
+@keyframes sr-leaf-drift {
+  0% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-44px, 92px, 0) rotate(-38deg);
+    opacity: 0;
+  }
+}
+
+.sr-grass-sway-a {
+  transform-origin: bottom center;
+  animation: sr-grass-sway 3.6s ease-in-out infinite;
+}
+
+.sr-grass-sway-b {
+  transform-origin: bottom center;
+  animation: sr-grass-sway-alt 4.4s ease-in-out infinite;
+}
+
+.sr-grass-sway-c {
+  transform-origin: bottom center;
+  animation: sr-grass-sway 5.2s ease-in-out infinite reverse;
+}
+
+.sr-tree-sway {
+  transform-origin: 50% 96%;
+  animation: sr-tree-sway 6.5s ease-in-out infinite;
+}
+
+.sr-tree-canopy-a {
+  transform-origin: 50% 72%;
+  animation: sr-tree-canopy 4.8s ease-in-out infinite;
+}
+
+.sr-tree-canopy-b {
+  transform-origin: 50% 70%;
+  animation: sr-tree-canopy 5.8s ease-in-out infinite reverse;
+}
+
+.sr-leaf-drift {
+  animation: sr-leaf-drift 7.5s ease-in-out infinite;
 }
