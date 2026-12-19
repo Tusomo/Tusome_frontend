@@ -23,7 +23,7 @@ const FIELD_NAMES = [
 ] as const;
 
 const INPUT_CLASS =
-  "h-11 rounded-[12px] border-[#2D7A4D] bg-[#EAF6ED] text-[#092414] placeholder:text-[#547A63]";
+  "h-11 rounded-[12px] border-[#2D7A4D] bg-[#EAF6ED] text-[#092414] placeholder:text-[#547A63] dark:border-[#2D7A4D] dark:bg-[#EAF6ED] dark:text-[#092414]";
 
 export function RegisterForm() {
   const router = useRouter();

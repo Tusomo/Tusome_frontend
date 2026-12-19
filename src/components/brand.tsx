@@ -49,7 +49,7 @@ export function Brand({ className, href = "/", inverted = false }: BrandProps) {
       href={href}
       className={cn(
         "inline-flex items-center gap-2 rounded-md font-display text-[1.4rem] leading-none tracking-tight transition-opacity hover:opacity-85 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-        inverted ? "text-white" : "text-[#13502D] dark:text-[#EAF6ED]",
+        inverted ? "text-white" : "text-[#13502D]",
         className,
       )}
     >

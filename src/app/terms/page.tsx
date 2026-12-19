@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { Brand } from "@/components/brand";
+import { BackButton } from "@/components/landing/back-button";
 import { HandwrittenUnderline } from "@/components/landing/handwritten-underline";
 
 export const metadata: Metadata = {
@@ -13,14 +13,9 @@ export default function TermsPage() {
   return (
     <div className="flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414]">
       <header className="px-4 pt-6 sm:px-6">
-        <div className="mx-auto flex w-full max-w-[820px] items-center justify-between">
+        <div className="mx-auto flex w-full max-w-[820px] items-center justify-between gap-3">
           <Brand />
-          <Link
-            href="/"
-            className="rounded-full border border-[#13502D] bg-[#FAFDFB] px-4 py-1.5 text-xs font-semibold text-[#13502D] transition-colors hover:bg-[#DDF2E3]"
-          >
-            Back to home
-          </Link>
+          <BackButton fallbackHref="/" label="Back" />
         </div>
       </header>
 

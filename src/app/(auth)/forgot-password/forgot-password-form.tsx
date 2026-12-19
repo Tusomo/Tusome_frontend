@@ -70,7 +70,7 @@ export function ForgotPasswordForm() {
         placeholder="you@example.com or 0772 123 456"
         value={identifier}
         onChange={(event) => setIdentifier(event.target.value)}
-        className="h-11 rounded-[12px] border-[#2D7A4D] bg-[#EAF6ED] text-[#092414] placeholder:text-[#547A63]"
+        className="h-11 rounded-[12px] border-[#2D7A4D] bg-[#EAF6ED] text-[#092414] placeholder:text-[#547A63] dark:border-[#2D7A4D] dark:bg-[#EAF6ED] dark:text-[#092414]"
       />
 
       <SubmitButton

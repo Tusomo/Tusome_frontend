@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Brand } from "@/components/brand";
 import { ErrorBlock, LoadingBlock } from "@/components/console/query-state";
 import { FormError } from "@/components/forms/form-error";
+import { BackButton } from "@/components/landing/back-button";
 import { Reveal } from "@/components/landing/motion-primitives";
 import { describeError } from "@/lib/api/client";
 import { useLevels } from "@/lib/query/academics";
@@ -54,9 +55,10 @@ export function OnboardingWizard({ firstName, initialLevel, homeHref }: Onboardi
   };
 
   return (
-    <div className="relative flex min-h-svh flex-col bg-gradient-to-b from-[#CBEBFB] via-[#EAF6ED] via-35% to-[#EAF6ED] px-4 py-7 text-[#092414] sm:px-6 sm:py-10">
-      <header className="mx-auto flex w-full max-w-[720px] items-center justify-between pb-6 sm:pb-8">
+    <div className="relative flex min-h-svh flex-col bg-gradient-to-b from-[#CBEBFB] via-[#EAF6ED] via-35% to-[#EAF6ED] px-4 py-7 text-[#092414] [--foreground:#092414] [--muted-foreground:#264D36] sm:px-6 sm:py-10">
+      <header className="mx-auto flex w-full max-w-[720px] items-center justify-between gap-3 pb-6 sm:pb-8">
         <Brand href="/onboarding" className="text-[1.45rem]" />
+        <BackButton fallbackHref="/" label="Back" />
       </header>
 
       <main className="mx-auto flex w-full max-w-[720px] flex-1 items-start">

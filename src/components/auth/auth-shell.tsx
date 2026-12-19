@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Brand } from "@/components/brand";
+import { BackButton } from "@/components/landing/back-button";
 import { Reveal } from "@/components/landing/motion-primitives";
 
 type AuthShellProps = {
@@ -33,7 +34,7 @@ const PANEL_POINTS = [
  */
 export function AuthShell({ title, description, children, footer, eyebrow }: AuthShellProps) {
   return (
-    <div className="relative flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414] lg:flex-row">
+    <div className="relative flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414] [--foreground:#092414] [--muted-foreground:#264D36] lg:flex-row">
       <aside className="relative hidden overflow-hidden border-r-[1.5px] border-[#0C361E] bg-[#13502D] p-11 text-white lg:flex lg:w-[46%] lg:flex-col lg:justify-between">
         <Brand inverted className="relative text-[1.55rem]" />
 
@@ -69,8 +70,11 @@ export function AuthShell({ title, description, children, footer, eyebrow }: Aut
       </aside>
 
       <div className="relative flex flex-1 flex-col">
-        <header className="flex items-center justify-between px-4 pt-6 pb-2 sm:px-6 lg:hidden">
-          <Brand className="text-[1.4rem]" />
+        <header className="flex items-center justify-between gap-3 px-4 pt-5 pb-2 sm:px-6 lg:px-10 lg:pt-6">
+          <div className="lg:hidden">
+            <Brand className="text-[1.4rem]" />
+          </div>
+          <BackButton fallbackHref="/" label="Back" className="lg:ml-0" />
         </header>
 
         <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6 lg:px-10">
