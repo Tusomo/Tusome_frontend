@@ -58,10 +58,7 @@ export function ResultDetailView({ assessmentId }: { assessmentId: string }) {
           { label: "Pass mark", value: `${attempt.assessment.pass_mark}%` },
         ]}
         actions={
-          <Badge
-            variant={attempt.passed ? "default" : "secondary"}
-            className="bg-primary-foreground/15 text-primary-foreground ring-1 ring-primary-foreground/25"
-          >
+          <Badge variant={attempt.passed ? "default" : "secondary"}>
             {attempt.passed ? "Passed" : "Not passed"}
           </Badge>
         }

@@ -42,13 +42,11 @@ export function PaymentSuccessView({
   }, [seconds, router]);
 
   return (
-    <Card className="border-primary/30 bg-primary/5">
+    <Card className="rounded-xl border border-border bg-card shadow-none ring-0">
       <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
-        <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <CheckCircle2 className="size-7" aria-hidden />
-        </span>
+        <CheckCircle2 className="size-8 text-[#15B54D]" strokeWidth={1.75} aria-hidden />
         <div className="space-y-1">
-          <h2 className="font-heading text-xl font-semibold">Payment received</h2>
+          <h2 className="font-display text-2xl font-normal text-foreground">Payment received</h2>
           <p className="text-muted-foreground">
             {amountLabel} confirmed for {planName}. Your subscription is active.
           </p>

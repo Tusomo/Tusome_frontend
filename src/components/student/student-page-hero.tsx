@@ -45,7 +45,7 @@ export function StudentPageHero({
         className,
       )}
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-start gap-3">
           {Icon ? (
             <Icon
@@ -56,8 +56,7 @@ export function StudentPageHero({
           ) : null}
           <div className="min-w-0 space-y-1">
             {eyebrow ? (
-              <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                <span aria-hidden className="h-3 w-1 rounded-full bg-[#FFD926]" />
+              <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                 {eyebrow}
               </p>
             ) : null}
@@ -74,7 +73,9 @@ export function StudentPageHero({
         </div>
 
         {actions ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:border-l sm:border-border sm:pl-6">
+            {actions}
+          </div>
         ) : null}
       </div>
 

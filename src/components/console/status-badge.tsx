@@ -16,9 +16,8 @@ import type {
 type StatusVariant = "default" | "secondary" | "destructive" | "outline";
 
 /**
- * Status pills carry a small "live" dot in the variant's own colour. The label
- * always states the status in words, so the dot is decorative, never the only
- * signal.
+ * Clean W3Schools-style status badges: crisp text inside a softly tinted
+ * rounded-md badge with zero leading status dots.
  */
 function StatusBadge({
   variant,
@@ -31,7 +30,6 @@ function StatusBadge({
 }) {
   return (
     <Badge variant={variant} className={className}>
-      <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {children}
     </Badge>
   );
