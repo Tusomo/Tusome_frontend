@@ -5,7 +5,7 @@ import { HandwrittenUnderline } from "@/components/landing/handwritten-underline
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-[#EAF6ED] px-4 text-center text-[#092414]">
+    <div className="sr-light-surface flex min-h-svh flex-col items-center justify-center gap-6 bg-[#EAF6ED] px-4 text-center text-[#092414]">
       <Brand className="text-[1.55rem]" />
       <div className="flex flex-col items-center space-y-2.5">
         <p className="text-xs font-semibold tracking-[0.14em] text-[#15B54D] uppercase">404</p>

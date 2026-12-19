@@ -55,7 +55,7 @@ export function OnboardingWizard({ firstName, initialLevel, homeHref }: Onboardi
   };
 
   return (
-    <div className="relative flex min-h-svh flex-col bg-gradient-to-b from-[#CBEBFB] via-[#EAF6ED] via-35% to-[#EAF6ED] px-4 py-7 text-[#092414] [--foreground:#092414] [--muted-foreground:#264D36] sm:px-6 sm:py-10">
+    <div className="sr-light-surface relative flex min-h-svh flex-col bg-gradient-to-b from-[#CBEBFB] via-[#EAF6ED] via-35% to-[#EAF6ED] px-4 py-7 text-[#092414] [--foreground:#092414] [--muted-foreground:#264D36] sm:px-6 sm:py-10">
       <header className="mx-auto flex w-full max-w-[720px] items-center justify-between gap-3 pb-6 sm:pb-8">
         <Brand href="/onboarding" className="text-[1.45rem]" />
         <BackButton fallbackHref="/" label="Back" />

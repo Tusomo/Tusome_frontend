@@ -137,7 +137,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <SessionProvider>
-      <div className="flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414]">
+      <div className="sr-light-surface flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414]">
         <SiteHeader />
 
         <main className="flex-1">

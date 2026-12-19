@@ -61,10 +61,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eaf6ed" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1c12" },
-  ],
+  colorScheme: "light",
+  themeColor: "#eaf6ed",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -77,8 +75,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-full">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <AnimateProvider>

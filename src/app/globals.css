@@ -174,10 +174,23 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/**
+ * Prevents Chrome / Google mobile Auto Dark Theme from washing out or inverting
+ * the Root Square mint and forest-green palette on public marketing & auth pages.
+ */
+.sr-light-surface {
+  color-scheme: light only;
+  forced-color-adjust: none;
 }
 
 @keyframes sr-marquee {

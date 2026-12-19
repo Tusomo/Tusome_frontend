@@ -29,7 +29,7 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-6">
       <div className="mx-auto w-full max-w-[1080px]">
-        <div className="flex items-center justify-between gap-3 rounded-full border border-[#13502D] bg-[#FAFDFB]/95 px-4 py-2 shadow-[0_6px_22px_rgba(19,80,45,0.12)] backdrop-blur-md sm:px-5 sm:py-2.5">
+        <div className="flex items-center justify-between gap-3 rounded-full border border-[#13502D] bg-[#FAFDFB] px-4 py-2 shadow-[0_6px_22px_rgba(19,80,45,0.14)] sm:px-5 sm:py-2.5">
           <Brand className="text-[1.25rem] sm:text-[1.45rem]" />
 
           <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
@@ -102,7 +102,7 @@ export function SiteHeader() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2.5 flex flex-col gap-2 rounded-[22px] border-[1.5px] border-[#13502D] bg-[#FAFDFB]/98 p-4 shadow-[0_14px_32px_rgba(19,80,45,0.16)] backdrop-blur-md md:hidden"
+              className="mt-2.5 flex flex-col gap-2 rounded-[22px] border-[1.5px] border-[#13502D] bg-[#FAFDFB] p-4 shadow-[0_14px_32px_rgba(19,80,45,0.18)] md:hidden"
             >
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((link) => (

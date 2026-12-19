@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414]">
+    <div className="sr-light-surface flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414]">
       <header className="px-4 pt-6 sm:px-6">
         <div className="mx-auto flex w-full max-w-[820px] items-center justify-between gap-3">
           <Brand />

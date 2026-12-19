@@ -34,7 +34,7 @@ const PANEL_POINTS = [
  */
 export function AuthShell({ title, description, children, footer, eyebrow }: AuthShellProps) {
   return (
-    <div className="relative flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414] [--foreground:#092414] [--muted-foreground:#264D36] lg:flex-row">
+    <div className="sr-light-surface relative flex min-h-svh flex-col bg-[#EAF6ED] text-[#092414] [--foreground:#092414] [--muted-foreground:#264D36] lg:flex-row">
       <aside className="relative hidden overflow-hidden border-r-[1.5px] border-[#0C361E] bg-[#13502D] p-11 text-white lg:flex lg:w-[46%] lg:flex-col lg:justify-between">
         <Brand inverted className="relative text-[1.55rem]" />
 
