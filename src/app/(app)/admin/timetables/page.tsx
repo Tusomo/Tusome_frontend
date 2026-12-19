@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { TimetablesView } from "./timetables-view";
 
 export const metadata: Metadata = {
-  title: "Timetables · Smart Revision",
+  title: "Timetables · Tusome",
   description: "Build, validate and publish the weekly lesson timetable.",
 };
 

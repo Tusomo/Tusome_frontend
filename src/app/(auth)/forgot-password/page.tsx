@@ -6,8 +6,8 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { ForgotPasswordForm } from "./forgot-password-form";
 
 export const metadata: Metadata = {
-  title: "Reset password · Smart Revision",
-  description: "Reset your Smart Revision account password.",
+  title: "Reset password · Tusome",
+  description: "Reset your Tusome account password.",
 };
 
 export default function ForgotPasswordPage() {

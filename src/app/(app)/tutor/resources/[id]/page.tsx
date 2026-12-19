@@ -7,7 +7,7 @@ import { LoadingBlock } from "@/components/console/query-state";
 import { ResourceDetailView } from "./resource-detail-view";
 
 export const metadata: Metadata = {
-  title: "Resource · Smart Revision",
+  title: "Resource · Tusome",
   description: "Edit and submit a resource.",
 };
 

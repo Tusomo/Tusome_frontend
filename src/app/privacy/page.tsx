@@ -5,8 +5,8 @@ import { BackButton } from "@/components/landing/back-button";
 import { HandwrittenUnderline } from "@/components/landing/handwritten-underline";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy · Smart Revision",
-  description: "How Smart Revision protects student and tutor privacy.",
+  title: "Privacy Policy · Tusome",
+  description: "How Tusome protects student and tutor privacy.",
 };
 
 export default function PrivacyPage() {
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           </div>
           <div className="space-y-4 text-sm leading-relaxed text-[#264D36]">
             <p>
-              Smart Revision is private by default. Your revision notes, submitted assessments,
+              Tusome is private by default. Your revision notes, submitted assessments,
               and marked feedback are visible only to you and your assigned tutors.
             </p>
             <p>

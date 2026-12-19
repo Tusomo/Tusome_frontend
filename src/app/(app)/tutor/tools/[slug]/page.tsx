@@ -9,8 +9,8 @@ type ToolPageProps = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
   const { slug } = await params;
   const tool = findTool(TUTOR_TOOLS, slug);
-  if (!tool) return { title: "Tool not found · Smart Revision" };
-  return { title: `${tool.label} · Smart Revision`, description: tool.description };
+  if (!tool) return { title: "Tool not found · Tusome" };
+  return { title: `${tool.label} · Tusome`, description: tool.description };
 }
 
 export default async function TutorToolPage({ params }: ToolPageProps) {

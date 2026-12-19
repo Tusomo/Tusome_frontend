@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { TimetableSettingsView } from "./settings-view";
 
 export const metadata: Metadata = {
-  title: "Timetable configuration · Smart Revision",
+  title: "Timetable configuration · Tusome",
   description: "Set up the school week, terms, periods, classrooms and teaching assignments.",
 };
 

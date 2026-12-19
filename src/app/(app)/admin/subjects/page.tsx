@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SubjectsView } from "./subjects-view";
 
 export const metadata: Metadata = {
-  title: "Subjects · Smart Revision",
+  title: "Subjects · Tusome",
   description: "Manage the subject and topic taxonomy.",
 };
 

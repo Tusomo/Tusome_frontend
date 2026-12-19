@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { QuestionBankView } from "@/components/assessments/question-bank-view";
 
 export const metadata: Metadata = {
-  title: "Question bank · Smart Revision",
+  title: "Question bank · Tusome",
   description: "Reusable questions for the subjects you teach.",
 };
 

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { StudentResultsView } from "@/components/assessments/student-results-view";
 
 export const metadata: Metadata = {
-  title: "Results · Smart Revision",
+  title: "Results · Tusome",
   description: "Marks and feedback for every released assessment.",
 };
 

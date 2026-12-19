@@ -5,8 +5,8 @@ import { BackButton } from "@/components/landing/back-button";
 import { HandwrittenUnderline } from "@/components/landing/handwritten-underline";
 
 export const metadata: Metadata = {
-  title: "Terms of Service · Smart Revision",
-  description: "Terms of Service for using Smart Revision.",
+  title: "Terms of Service · Tusome",
+  description: "Terms of Service for using Tusome.",
 };
 
 export default function TermsPage() {
@@ -30,7 +30,7 @@ export default function TermsPage() {
           </div>
           <div className="space-y-4 text-sm leading-relaxed text-[#264D36]">
             <p>
-              By creating an account or using Smart Revision, you agree to use revision materials,
+              By creating an account or using Tusome, you agree to use revision materials,
               past papers, and tutor feedback solely for personal academic study or authorised
               teaching.
             </p>

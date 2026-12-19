@@ -8,7 +8,7 @@ import { greetingForNow } from "@/lib/format";
 import { StudentDashboardView } from "./dashboard-view";
 
 export const metadata: Metadata = {
-  title: "Student · Smart Revision",
+  title: "Student · Tusome",
   description: "Your revision space.",
 };
 

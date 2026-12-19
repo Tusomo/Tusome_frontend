@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { JoinSessionView } from "./join-session-view";
 
 export const metadata: Metadata = {
-  title: "Join class · Smart Revision",
+  title: "Join class · Tusome",
   description: "Open your live revision session.",
 };
 

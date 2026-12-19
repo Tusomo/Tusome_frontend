@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ActivityView } from "./activity-view";
 
 export const metadata: Metadata = {
-  title: "Activity · Smart Revision",
+  title: "Activity · Tusome",
   description: "Audit trail of platform events.",
 };
 

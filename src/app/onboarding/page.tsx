@@ -11,7 +11,7 @@ import { requireUser } from "@/lib/auth/session";
 import { OnboardingWizard } from "./onboarding-wizard";
 
 export const metadata: Metadata = {
-  title: "Set up your revision · Smart Revision",
+  title: "Set up your revision · Tusome",
   description: "Pick your level so every resource fits your syllabus.",
 };
 

@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/console/page-header";
 import { LoadingBlock } from "@/components/console/query-state";
 
 export const metadata: Metadata = {
-  title: "Mark submission · Smart Revision",
+  title: "Mark submission · Tusome",
   description: "Award marks and return feedback to one student.",
 };
 

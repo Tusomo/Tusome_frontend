@@ -6,8 +6,8 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { RegisterForm } from "./register-form";
 
 export const metadata: Metadata = {
-  title: "Create account · Smart Revision",
-  description: "Create your Smart Revision account and start revising smarter.",
+  title: "Create account · Tusome",
+  description: "Create your Tusome account and start revising smarter.",
 };
 
 export default function RegisterPage() {

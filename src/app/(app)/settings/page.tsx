@@ -23,7 +23,7 @@ import { ProfileForm } from "./profile-form";
 import { TutorProfileForm } from "./tutor-profile-form";
 
 export const metadata: Metadata = {
-  title: "Settings · Smart Revision",
+  title: "Settings · Tusome",
   description: "Manage your profile, password and appearance.",
 };
 
@@ -57,7 +57,7 @@ async function SettingsContent() {
         <CardHeader>
           <CardTitle>Profile</CardTitle>
           <CardDescription>
-            This is how your name appears across Smart Revision.
+            This is how your name appears across Tusome.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">

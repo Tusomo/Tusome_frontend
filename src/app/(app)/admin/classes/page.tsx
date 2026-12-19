@@ -4,7 +4,7 @@ import { ClassManagementView } from "@/components/classes/class-management-view"
 import type { ZoomConnectOutcome } from "@/components/classes/zoom-hosts-card";
 
 export const metadata: Metadata = {
-  title: "Classes · Smart Revision",
+  title: "Classes · Tusome",
   description: "Schedule live classes and track attendance.",
 };
 

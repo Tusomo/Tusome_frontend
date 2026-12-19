@@ -26,7 +26,7 @@ const neucha = Neucha({
   subsets: ["latin"],
 });
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Smart Revision";
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Tusome";
 const APP_DESCRIPTION =
   "Structured revision for secondary school: notes, past papers, marked feedback and one plan that covers it all.";
 
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: APP_NAME,
   title: {
-    // Pages already suffix "· Smart Revision"; keep the template pass-through.
+    // Pages already suffix "· Tusome"; keep the template pass-through.
     default: APP_NAME,
     template: "%s",
   },

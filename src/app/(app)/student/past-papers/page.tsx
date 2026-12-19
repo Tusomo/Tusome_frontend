@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { StudentPastPapersView } from "@/components/assessments/student-past-papers-view";
 
 export const metadata: Metadata = {
-  title: "Past papers · Smart Revision",
+  title: "Past papers · Tusome",
   description: "Read real examination papers on screen, whenever you practise.",
 };
 

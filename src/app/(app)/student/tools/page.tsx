@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { StudentToolsView } from "./tools-view";
 
 export const metadata: Metadata = {
-  title: "Tools · Smart Revision",
+  title: "Tools · Tusome",
   description: "Extra study tools that help you revise.",
 };
 

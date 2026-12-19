@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ClassManagementView } from "@/components/classes/class-management-view";
 
 export const metadata: Metadata = {
-  title: "My classes · Smart Revision",
+  title: "My classes · Tusome",
   description: "Schedule live sessions and record attendance.",
 };
 

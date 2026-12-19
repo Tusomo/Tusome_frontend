@@ -6,7 +6,7 @@ import { LoadingBlock } from "@/components/console/query-state";
 import { TimetableBuilderView } from "@/components/timetables/timetable-builder-view";
 
 export const metadata: Metadata = {
-  title: "Timetable builder · Smart Revision",
+  title: "Timetable builder · Tusome",
   description: "One weekly timetable, its lessons, clashes and live changes.",
 };
 

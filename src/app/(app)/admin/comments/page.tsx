@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CommentsView } from "./comments-view";
 
 export const metadata: Metadata = {
-  title: "Class comments · Smart Revision",
+  title: "Class comments · Tusome",
   description: "Read and moderate the feedback students leave after a class.",
 };
 

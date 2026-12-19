@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { TutorLibraryView } from "./library-view";
 
 export const metadata: Metadata = {
-  title: "My library · Smart Revision",
+  title: "My library · Tusome",
   description: "Private files only you can see.",
 };
 

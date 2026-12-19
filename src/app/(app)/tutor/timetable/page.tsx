@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PersonalTimetableView } from "@/components/timetables/personal-timetable-view";
 
 export const metadata: Metadata = {
-  title: "Timetable · Smart Revision",
+  title: "Timetable · Tusome",
   description: "The lessons you teach in the current published timetable.",
 };
 

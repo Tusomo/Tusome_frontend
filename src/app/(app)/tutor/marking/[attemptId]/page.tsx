@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { MarkingWorkspaceView } from "@/components/marking/marking-workspace-view";
 
 export const metadata: Metadata = {
-  title: "Marking workspace · Smart Revision",
+  title: "Marking workspace · Tusome",
   description: "Mark one submission page by page against the rubric.",
 };
 

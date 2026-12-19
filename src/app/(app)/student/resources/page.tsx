@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { BrowseResourcesView } from "./browse-view";
 
 export const metadata: Metadata = {
-  title: "Browse resources · Smart Revision",
+  title: "Browse resources · Tusome",
   description: "Published revision material by subject and topic.",
 };
 

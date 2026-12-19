@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { TutorResourcesView } from "./resources-view";
 
 export const metadata: Metadata = {
-  title: "My resources · Smart Revision",
+  title: "My resources · Tusome",
   description: "Manage the resources you have uploaded.",
 };
 

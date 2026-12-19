@@ -6,7 +6,7 @@ import { LoadingBlock } from "@/components/console/query-state";
 import { WhiteboardDetailView } from "./whiteboard-view";
 
 export const metadata: Metadata = {
-  title: "Whiteboard studio · Smart Revision",
+  title: "Whiteboard studio · Tusome",
   description: "Draw, save and export a whiteboard.",
 };
 

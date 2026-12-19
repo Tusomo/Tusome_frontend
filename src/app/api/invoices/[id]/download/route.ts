@@ -39,7 +39,7 @@ export async function GET(request: Request, context: RouteContext) {
 
   if (isDemoMode()) {
     // No stored PDF exists in demo mode; mint a readable placeholder instead.
-    return new NextResponse(demoPlaceholderPdf(`Smart Revision demo invoice ${id}`), {
+    return new NextResponse(demoPlaceholderPdf(`Tusome demo invoice ${id}`), {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",

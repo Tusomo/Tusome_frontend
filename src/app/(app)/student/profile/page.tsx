@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { StudentProfileView } from "./profile-view";
 
 export const metadata: Metadata = {
-  title: "My studies · Smart Revision",
+  title: "My studies · Tusome",
   description: "Your level and subject preferences.",
 };
 

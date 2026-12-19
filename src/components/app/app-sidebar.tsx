@@ -55,14 +55,14 @@ export function AppSidebar({ roleSlugs }: AppSidebarProps) {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" asChild tooltip="Smart Revision">
+              <SidebarMenuButton size="lg" asChild tooltip="Tusome">
                 <Link href={consoleHome(roleSlugs)}>
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-gold text-sr-on-accent ring-1 ring-white/30">
                     <GraduationCap className="size-4" aria-hidden />
                   </span>
                   <span className="flex min-w-0 flex-col gap-1 leading-none group-data-[collapsible=icon]:hidden">
                     <span className="truncate font-heading text-sm font-semibold">
-                      Smart Revision
+                      Tusome
                     </span>
                     <span className="truncate text-xs font-normal text-sidebar-foreground/80">
                       {primaryRole(roleSlugs)} console

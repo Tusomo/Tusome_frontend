@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { CheckoutView } from "./checkout-view";
 
 export const metadata: Metadata = {
-  title: "Confirm your subjects · Smart Revision",
+  title: "Confirm your subjects · Tusome",
   description: "Review the subjects you picked, then pay by mobile money to activate them.",
 };
 

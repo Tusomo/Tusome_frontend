@@ -54,7 +54,7 @@ export function Brand({ className, href = "/", inverted = false }: BrandProps) {
       )}
     >
       <GraduationCapMark inverted={inverted} />
-      <span>Smart Revision</span>
+      <span>Tusome</span>
     </Link>
   );
 }

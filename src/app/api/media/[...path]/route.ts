@@ -93,7 +93,7 @@ export async function GET(request: Request, context: RouteContext) {
   if (isDemoMode()) {
     // Demo mode stores no bytes. A PDF link still deserves an openable answer.
     if (fallbackName.toLowerCase().endsWith(".pdf")) {
-      return new NextResponse(demoPlaceholderPdf(`Smart Revision demo file: ${fallbackName}`), {
+      return new NextResponse(demoPlaceholderPdf(`Tusome demo file: ${fallbackName}`), {
         status: 200,
         headers: {
           "Content-Type": "application/pdf",

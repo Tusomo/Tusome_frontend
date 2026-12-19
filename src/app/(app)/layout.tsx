@@ -83,7 +83,7 @@ async function AuthenticatedShell({ children }: { children: ReactNode }) {
 
         <footer className="border-t border-border/60 px-4 py-4 sm:px-6 lg:px-8">
           <p className="text-xs text-muted-foreground">
-            Smart Revision · Notes, papers and marked feedback in one workspace.
+            Tusome · Notes, papers and marked feedback in one workspace.
           </p>
         </footer>
       </SidebarInset>

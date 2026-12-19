@@ -124,7 +124,7 @@ const AUDIENCES = [
 ];
 
 export const metadata: Metadata = {
-  title: "Smart Revision · Revise smarter",
+  title: "Tusome · Revise smarter",
   description:
     "Structured revision sessions, past papers, marked feedback and progress tracking in one workspace for students and tutors.",
 };
@@ -194,7 +194,7 @@ function HeroSection() {
             <HandwrittenUnderline color="#092414" className="-mt-1 w-52 sm:w-60" />
 
             <p className="max-w-[490px] text-[15px] leading-[1.5] font-medium text-[#092414] sm:text-lg lg:text-[1.18rem]">
-              Smart Revision keeps your study sessions focused: the right notes, the right past
+              Tusome keeps your study sessions focused: the right notes, the right past
               papers and the feedback that tells you what to work on next — all in one workspace.
             </p>
 
@@ -444,7 +444,7 @@ function SiteFooter() {
           </div>
 
           <div className="flex flex-col items-start justify-between gap-3 border-t border-white/25 pt-5 text-xs text-white/85 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} Smart Revision. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Tusome. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-5 font-medium text-white">
               <Link
                 href="/terms"

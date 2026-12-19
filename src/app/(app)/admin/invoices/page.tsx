@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { InvoicesView } from "./invoices-view";
 
 export const metadata: Metadata = {
-  title: "Invoices · Smart Revision",
+  title: "Invoices · Tusome",
   description: "Invoices, part payments and outstanding balances.",
 };
 

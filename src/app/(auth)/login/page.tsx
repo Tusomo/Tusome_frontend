@@ -8,8 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
-  title: "Sign in · Smart Revision",
-  description: "Sign in to your Smart Revision account.",
+  title: "Sign in · Tusome",
+  description: "Sign in to your Tusome account.",
 };
 
 export default function LoginPage() {

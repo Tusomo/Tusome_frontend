@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Smart Revision";
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Tusome";
 
 /** Web app manifest: installable on mobile with the same mark as the favicon. */
 export default function manifest(): MetadataRoute.Manifest {
