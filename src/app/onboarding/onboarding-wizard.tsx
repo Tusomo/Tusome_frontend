@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, GraduationCap, Loader2, Sparkles } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
@@ -8,19 +8,10 @@ import { toast } from "sonner";
 import { Brand } from "@/components/brand";
 import { ErrorBlock, LoadingBlock } from "@/components/console/query-state";
 import { FormError } from "@/components/forms/form-error";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Reveal } from "@/components/landing/motion-primitives";
 import { describeError } from "@/lib/api/client";
-import { useCompleteOnboarding } from "@/lib/query/accounts";
 import { useLevels } from "@/lib/query/academics";
+import { useCompleteOnboarding } from "@/lib/query/accounts";
 import { cn } from "@/lib/utils";
 
 type OnboardingWizardProps = {
@@ -30,12 +21,7 @@ type OnboardingWizardProps = {
 };
 
 /**
- * First-run setup, one question.
- *
- * Subjects are sold per cart on the subscription page, so asking for them here —
- * twice, with a price quote — made signup longer than the decision it collects.
- * This step stores the level and flips the onboarded flag, then hands over to the
- * console; the student picks subjects when they subscribe or from their profile.
+ * First-run setup, one question — redesigned in the Root Square mint & forest-green palette.
  */
 export function OnboardingWizard({ firstName, initialLevel, homeHref }: OnboardingWizardProps) {
   const router = useRouter();
@@ -68,41 +54,25 @@ export function OnboardingWizard({ firstName, initialLevel, homeHref }: Onboardi
   };
 
   return (
-    <div className="relative flex min-h-svh flex-col overflow-hidden bg-sr-tint">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute -right-24 top-32 size-72 rounded-full bg-brand-gold/20 blur-3xl" />
-      </div>
-
-      <header className="relative flex items-center justify-between px-4 py-4 sm:px-6">
-        <Brand href="/onboarding" />
-        <ThemeToggle />
+    <div className="relative flex min-h-svh flex-col bg-gradient-to-b from-[#CBEBFB] via-[#EAF6ED] via-35% to-[#EAF6ED] px-4 py-7 text-[#092414] sm:px-6 sm:py-10">
+      <header className="mx-auto flex w-full max-w-[720px] items-center justify-between pb-6 sm:pb-8">
+        <Brand href="/onboarding" className="text-[1.45rem]" />
       </header>
 
-      <main className="relative flex flex-1 items-start justify-center px-4 pb-12 sm:px-6">
-        <div className="w-full max-w-2xl space-y-6">
-          <div className="flex items-start gap-4 rounded-2xl border border-border bg-card/80 p-5 shadow-sm backdrop-blur">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-gold/20 text-brand-ink ring-1 ring-brand-gold/40">
-              <Sparkles className="size-6" aria-hidden />
-            </span>
-            <div className="min-w-0 space-y-1">
-              <h1 className="font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
-                Welcome{firstName ? `, ${firstName}` : ""}
+      <main className="mx-auto flex w-full max-w-[720px] flex-1 items-start">
+        <Reveal immediate className="w-full">
+          <div className="space-y-6 rounded-[24px] border-[1.5px] border-[#165B33] bg-[#FAFDFB] p-5 shadow-[0_12px_32px_rgba(19,80,45,0.1)] sm:p-8">
+            <div className="space-y-2">
+              <h1 className="font-display text-[2rem] leading-[1.08] text-[#13502D] uppercase sm:text-[2.35rem]">
+                Welcome{firstName ? `, ${firstName}` : ""}! Which level are you revising for?
               </h1>
-              <p className="text-sm text-muted-foreground">
-                One quick question and your revision library is ready.
+              <p className="text-sm leading-relaxed text-[#264D36] sm:text-base">
+                One quick question and your revision library is ready. Your level decides which
+                past papers and notes we surface first.
               </p>
             </div>
-          </div>
 
-          <Card className="shadow-sm ring-1 ring-foreground/5">
-            <CardHeader>
-              <CardTitle>Which level are you revising for?</CardTitle>
-              <CardDescription>
-                Your level decides which past papers and notes we surface first.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
+            <div className="space-y-3">
               {levels.isPending ? <LoadingBlock rows={3} label="Loading levels" /> : null}
 
               {levels.isError ? (
@@ -113,7 +83,7 @@ export function OnboardingWizard({ firstName, initialLevel, homeHref }: Onboardi
               ) : null}
 
               {!levels.isPending && !levels.isError && levelOptions.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#264D36]">
                   No class levels have been set up yet — please contact your administrator.
                 </p>
               ) : null}
@@ -121,7 +91,7 @@ export function OnboardingWizard({ firstName, initialLevel, homeHref }: Onboardi
               {levelOptions.length > 0 ? (
                 <fieldset>
                   <legend className="sr-only">Academic level</legend>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="flex flex-col gap-3">
                     {levelOptions.map((option) => {
                       const active = level === option.slug;
 
@@ -132,36 +102,28 @@ export function OnboardingWizard({ firstName, initialLevel, homeHref }: Onboardi
                           aria-pressed={active}
                           onClick={() => setLevel(option.slug)}
                           className={cn(
-                            "flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                            "flex w-full cursor-pointer items-center justify-between gap-3 rounded-[16px] px-4 py-4 text-left transition-all outline-none active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-[#15B54D]/40",
                             active
-                              ? "border-primary bg-primary/5 shadow-sm"
-                              : "border-border bg-background hover:bg-muted/60",
+                              ? "border-2 border-[#13502D] bg-[#DDF2E3]"
+                              : "border border-[#2D7A4D] bg-[#EAF6ED] hover:-translate-y-0.5 hover:bg-[#DDF2E3]",
                           )}
                         >
-                          <span
-                            className={cn(
-                              "flex size-10 shrink-0 items-center justify-center rounded-xl",
-                              active
-                                ? "bg-primary/10 text-primary"
-                                : "bg-muted text-muted-foreground",
-                            )}
-                          >
-                            <GraduationCap className="size-5" aria-hidden />
-                          </span>
-                          <span className="min-w-0 flex-1 text-sm font-medium">
-                            {option.name}
-                          </span>
-                          <span
-                            aria-hidden
-                            className={cn(
-                              "flex size-5 shrink-0 items-center justify-center rounded-full border",
-                              active ? "border-primary bg-primary" : "border-border",
-                            )}
-                          >
-                            {active ? (
-                              <Check className="size-3 text-primary-foreground" />
+                          <div className="min-w-0 space-y-0.5">
+                            <span className="block text-[15px] font-semibold text-[#13502D]">
+                              {option.name}
+                            </span>
+                            {option.description ? (
+                              <span className="block text-sm text-[#264D36]">
+                                {option.description}
+                              </span>
                             ) : null}
-                          </span>
+                          </div>
+
+                          {active ? (
+                            <span className="shrink-0 rounded-full bg-[#15B54D] px-3 py-1 text-xs font-semibold text-white">
+                              Selected
+                            </span>
+                          ) : null}
                         </button>
                       );
                     })}
@@ -170,27 +132,27 @@ export function OnboardingWizard({ firstName, initialLevel, homeHref }: Onboardi
               ) : null}
 
               <FormError title="Setup not saved" message={formError} />
-            </CardContent>
-            <CardFooter className="flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-muted-foreground">
-                You can change your level under My studies. Subjects are picked when you
-                subscribe.
-              </p>
-              <Button
+            </div>
+
+            <div className="space-y-3 pt-1">
+              <button
                 type="button"
-                className="w-full sm:w-auto"
                 onClick={finish}
                 disabled={!level || complete.isPending}
+                className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#13502D] bg-[#15B54D] px-6 text-sm font-semibold text-white transition-all hover:bg-[#12A043] active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-3 focus-visible:ring-[#15B54D]/50 focus-visible:outline-none"
               >
                 {complete.isPending ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden />
                 ) : null}
-                Start revising
-                <ArrowRight className="size-4" aria-hidden />
-              </Button>
-            </CardFooter>
-          </Card>
-        </div>
+                Continue to dashboard
+              </button>
+              <p className="text-center text-xs text-[#264D36]">
+                You can change your level under My studies. Subjects are picked when you
+                subscribe.
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </main>
     </div>
   );

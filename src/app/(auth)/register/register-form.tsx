@@ -1,12 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { AuthDivider, GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { FormError } from "@/components/forms/form-error";
 import { FormField } from "@/components/forms/form-field";
 import { SubmitButton } from "@/components/forms/submit-button";
@@ -21,6 +21,9 @@ const FIELD_NAMES = [
   "password",
   "password_confirm",
 ] as const;
+
+const INPUT_CLASS =
+  "h-11 rounded-[12px] border-[#2D7A4D] bg-[#EAF6ED] text-[#092414] placeholder:text-[#547A63]";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -68,16 +71,16 @@ export function RegisterForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate>
+    <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={formError} title="Could not create your account" />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3.5 sm:grid-cols-2">
         <FormField
           id="first_name"
           label="First name"
           autoComplete="given-name"
           placeholder="Ada"
-          className="h-10"
+          className={INPUT_CLASS}
           error={form.formState.errors.first_name?.message}
           {...form.register("first_name")}
         />
@@ -86,7 +89,7 @@ export function RegisterForm() {
           label="Last name"
           autoComplete="family-name"
           placeholder="Lovelace"
-          className="h-10"
+          className={INPUT_CLASS}
           error={form.formState.errors.last_name?.message}
           {...form.register("last_name")}
         />
@@ -98,7 +101,7 @@ export function RegisterForm() {
         type="text"
         autoComplete="username"
         placeholder="you@example.com or 0772 123 456"
-        className="h-10"
+        className={INPUT_CLASS}
         description="You will use this to sign in. Either works — you do not need both."
         error={form.formState.errors.identifier?.message}
         {...form.register("identifier")}
@@ -109,7 +112,8 @@ export function RegisterForm() {
         label="Password"
         type="password"
         autoComplete="new-password"
-        className="h-10"
+        placeholder="••••••••••"
+        className={INPUT_CLASS}
         description="At least 10 characters. Avoid common or purely numeric passwords."
         error={form.formState.errors.password?.message}
         {...form.register("password")}
@@ -120,20 +124,24 @@ export function RegisterForm() {
         label="Confirm password"
         type="password"
         autoComplete="new-password"
-        className="h-10"
+        placeholder="••••••••••"
+        className={INPUT_CLASS}
         error={form.formState.errors.password_confirm?.message}
         {...form.register("password_confirm")}
       />
 
       <SubmitButton
-        className="h-10 w-full bg-brand-gold text-sr-on-accent hover:bg-brand-gold/90"
+        className="h-11 w-full rounded-full border border-[#13502D] bg-[#FFD926] text-sm font-semibold text-[#092414] transition-all hover:bg-[#F5CC14] active:scale-[0.98]"
         pending={form.formState.isSubmitting}
       >
-        Create account
+        Create free account
       </SubmitButton>
 
-      <p className="flex items-start gap-2 text-xs text-muted-foreground">
-        <ShieldCheck className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+      <AuthDivider label="or" />
+
+      <GoogleAuthButton />
+
+      <p className="text-center text-xs text-[#264D36]">
         No card required. You can choose your subjects after your account is created.
       </p>
     </form>

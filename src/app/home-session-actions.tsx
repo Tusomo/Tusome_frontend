@@ -1,10 +1,9 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
+import { TactilePill } from "@/components/landing/motion-primitives";
 
 /**
  * Session-aware calls to action for the landing page.
@@ -12,12 +11,14 @@ import { Button } from "@/components/ui/button";
  * `/` is a fully static marketing page: the server never reads the auth cookies
  * for it. `SessionProvider` asks the BFF (`GET /api/auth/session`, which owns the
  * httpOnly cookies) once, on the client, and the CTAs upgrade from the honest
- * signed-out default. Keeping the cookie read out of the server render is what
- * makes the route immune to the cookie-in-cache-phase 500 documented in
- * `next.config.ts` and `docs/ARCHITECTURE.md`.
+ * signed-out default.
  */
 
 const SignedInContext = createContext(false);
+
+export function useSignedIn() {
+  return useContext(SignedInContext);
+}
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [signedIn, setSignedIn] = useState(false);
@@ -34,8 +35,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (!controller.signal.aborted) setSignedIn(response.ok);
       })
       .catch(() => {
-        // A failed probe must never break the marketing page: the CTAs keep
-        // pointing at /login and /register, which are always safe destinations.
+        // A failed probe must never break the marketing page.
       });
 
     return () => controller.abort();
@@ -49,50 +49,33 @@ export function SessionHeaderActions() {
 
   if (signedIn) {
     return (
-      <Button asChild size="sm">
-        <Link href="/dashboard">Dashboard</Link>
-      </Button>
+      <TactilePill>
+        <Link
+          href="/dashboard"
+          className="inline-flex items-center justify-center rounded-full border border-[#13502D] bg-[#15B54D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#12A043] focus-visible:ring-3 focus-visible:ring-[#15B54D]/50 focus-visible:outline-none sm:px-5 sm:text-sm"
+        >
+          Dashboard
+        </Link>
+      </TactilePill>
     );
   }
 
   return (
-    <>
-      <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-        <Link href="/login">Sign in</Link>
-      </Button>
-      <Button asChild size="sm">
-        <Link href="/register">Get started</Link>
-      </Button>
-    </>
-  );
-}
-
-/**
- * Calls to action for the closing band, which sits on a `bg-primary` surface.
- * The primary button is brand gold with `--sr-on-accent` ink so it stays legible
- * against blue in both themes (see the gold-on-light rule in `skills/ui-ux.md`).
- */
-export function SessionCtaActions() {
-  const signedIn = useContext(SignedInContext);
-
-  return (
-    <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-      <Button
-        asChild
-        size="lg"
-        className="h-11 bg-brand-gold px-5 text-sr-on-accent hover:bg-brand-gold/90"
-      >
-        <Link href={signedIn ? "/dashboard" : "/register"}>
-          {signedIn ? "Go to dashboard" : "Create free account"}
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
-      </Button>
+    <div className="flex items-center gap-2 sm:gap-3">
       <Link
-        href={signedIn ? "/settings" : "/login"}
-        className="rounded-md px-1 py-2 text-sm font-medium text-primary-foreground/90 underline-offset-4 transition-colors hover:text-primary-foreground hover:underline focus-visible:ring-3 focus-visible:ring-primary-foreground/50 focus-visible:outline-none"
+        href="/login"
+        className="rounded-full px-3 py-1.5 text-sm font-medium text-[#13502D] transition-colors hover:bg-[#EAF6ED] focus-visible:ring-3 focus-visible:ring-[#15B54D]/50 focus-visible:outline-none"
       >
-        {signedIn ? "Account settings" : "I already have an account"}
+        Sign in
       </Link>
+      <TactilePill>
+        <Link
+          href="/register"
+          className="inline-flex items-center justify-center rounded-full border border-[#13502D] bg-[#15B54D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#12A043] focus-visible:ring-3 focus-visible:ring-[#15B54D]/50 focus-visible:outline-none sm:px-5 sm:text-sm"
+        >
+          Get started
+        </Link>
+      </TactilePill>
     </div>
   );
 }
@@ -101,18 +84,48 @@ export function SessionHeroActions() {
   const signedIn = useContext(SignedInContext);
 
   return (
-    <div className="flex flex-col gap-2 sm:flex-row">
-      <Button asChild size="lg">
-        <Link href={signedIn ? "/dashboard" : "/register"}>
+    <div className="flex w-full flex-col gap-2.5 pt-1 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+      <TactilePill className="w-full sm:w-auto">
+        <Link
+          href={signedIn ? "/dashboard" : "/register"}
+          className="inline-flex h-12 w-full items-center justify-center rounded-full border border-[#092414] bg-[#FFD926] px-6 text-sm font-semibold text-[#092414] shadow-[0_4px_14px_rgba(9,36,20,0.14)] transition-colors hover:bg-[#F5CC14] focus-visible:ring-3 focus-visible:ring-[#092414]/40 focus-visible:outline-none sm:h-11 sm:w-auto"
+        >
           {signedIn ? "Go to dashboard" : "Create free account"}
-          <ArrowRight className="size-4" aria-hidden />
         </Link>
-      </Button>
-      <Button asChild size="lg" variant="outline">
-        <Link href={signedIn ? "/settings" : "/login"}>
+      </TactilePill>
+      <TactilePill className="w-full sm:w-auto">
+        <Link
+          href={signedIn ? "/settings" : "/login"}
+          className="inline-flex h-12 w-full items-center justify-center rounded-full border border-[#092414] bg-[#FAFDFB] px-6 text-sm font-semibold text-[#092414] shadow-[0_4px_12px_rgba(9,36,20,0.08)] transition-colors hover:bg-[#DDF2E3] focus-visible:ring-3 focus-visible:ring-[#092414]/40 focus-visible:outline-none sm:h-11 sm:w-auto"
+        >
           {signedIn ? "Account settings" : "Sign in"}
         </Link>
-      </Button>
+      </TactilePill>
+    </div>
+  );
+}
+
+export function SessionCtaActions() {
+  const signedIn = useContext(SignedInContext);
+
+  return (
+    <div className="flex w-full flex-col gap-2.5 pt-1 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+      <TactilePill className="w-full sm:w-auto">
+        <Link
+          href={signedIn ? "/dashboard" : "/register"}
+          className="inline-flex h-12 w-full items-center justify-center rounded-full border border-[#13502D] bg-[#FFD926] px-6 text-sm font-semibold text-[#092414] transition-colors hover:bg-[#F5CC14] focus-visible:ring-3 focus-visible:ring-[#15B54D]/50 focus-visible:outline-none sm:h-11 sm:w-auto"
+        >
+          {signedIn ? "Go to dashboard" : "Create free account"}
+        </Link>
+      </TactilePill>
+      <TactilePill className="w-full sm:w-auto">
+        <Link
+          href={signedIn ? "/settings" : "/login"}
+          className="inline-flex h-12 w-full items-center justify-center rounded-full border border-[#13502D] bg-[#FAFDFB] px-6 text-sm font-semibold text-[#13502D] transition-colors hover:bg-[#DDF2E3] focus-visible:ring-3 focus-visible:ring-[#15B54D]/50 focus-visible:outline-none sm:h-11 sm:w-auto"
+        >
+          {signedIn ? "Account settings" : "I already have an account"}
+        </Link>
+      </TactilePill>
     </div>
   );
 }

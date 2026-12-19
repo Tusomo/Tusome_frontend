@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Neucha } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { AnimateProvider } from "@/components/motion/animate-provider";
@@ -17,6 +17,12 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const neucha = Neucha({
+  variable: "--font-neucha",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -56,8 +62,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1565c0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b2545" },
+    { media: "(prefers-color-scheme: light)", color: "#eaf6ed" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1c12" },
   ],
 };
 
@@ -66,7 +72,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${neucha.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         <ThemeProvider
