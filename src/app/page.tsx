@@ -4,10 +4,7 @@ import Link from "next/link";
 
 import { Brand } from "@/components/brand";
 import { HandwrittenUnderline } from "@/components/landing/handwritten-underline";
-import {
-  AnimatedMeadowTree,
-  GrassToSoilTransition,
-} from "@/components/landing/meadow-footer-scene";
+import { GrassToSoilTransition } from "@/components/landing/meadow-footer-scene";
 import { InteractiveCard, Reveal, TactilePill } from "@/components/landing/motion-primitives";
 import { RotatingRibbon } from "@/components/landing/rotating-ribbon";
 import { SiteHeader } from "@/components/landing/site-header";
@@ -374,25 +371,18 @@ function AudienceSection() {
 
 function ClosingCta() {
   return (
-    <section className="relative overflow-x-clip bg-[#EAF6ED] px-4 pt-16 pb-10 sm:px-6 sm:pt-20 sm:pb-12 lg:pt-24 lg:pb-14">
-      <div className="relative mx-auto flex w-full max-w-[1080px] flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-        <Reveal className="relative z-10 flex max-w-[560px] flex-col items-start gap-4 pb-2 md:pb-6">
-          <h2 className="font-display text-4xl leading-[1.08] tracking-[0.01em] text-[#13502D] uppercase sm:text-[2.75rem]">
-            Start your first session today
-          </h2>
-          <HandwrittenUnderline />
-          <p className="max-w-xl text-base leading-relaxed text-[#264D36]">
-            Create an account, pick your subjects and your revision library is ready. Add a package
-            whenever you want more.
-          </p>
-          <SessionCtaActions />
-        </Reveal>
-
-        {/* Animated tree rooted directly into the meadow grass below */}
-        <div className="relative z-20 -mb-16 ml-auto w-[240px] shrink-0 sm:-mb-20 sm:w-[300px] lg:-mb-[88px] lg:w-[350px]">
-          <AnimatedMeadowTree className="h-auto w-full" />
-        </div>
-      </div>
+    <section className="bg-[#EAF6ED] px-4 pt-16 pb-16 sm:px-6 sm:pt-20 sm:pb-20">
+      <Reveal className="mx-auto flex w-full max-w-[1080px] flex-col items-start gap-4">
+        <h2 className="font-display text-4xl leading-[1.08] tracking-[0.01em] text-[#13502D] uppercase sm:text-[2.75rem]">
+          Start your first session today
+        </h2>
+        <HandwrittenUnderline />
+        <p className="max-w-xl text-base leading-relaxed text-[#264D36]">
+          Create an account, pick your subjects and your revision library is ready. Add a package
+          whenever you want more.
+        </p>
+        <SessionCtaActions />
+      </Reveal>
     </section>
   );
 }
