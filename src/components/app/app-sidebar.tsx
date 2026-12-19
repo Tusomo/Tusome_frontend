@@ -1,11 +1,12 @@
 "use client";
 
 import { spring, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { Crown, GraduationCap } from "lucide-react";
+import { Crown } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { GraduationCapMark } from "@/components/brand";
 import { SubscriptionStatusBadge } from "@/components/console/status-badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,38 +34,33 @@ type AppSidebarProps = {
 const NAV_PILL_LAYOUT_ID = "console-nav-active";
 const MotionLink = motion.create(Link);
 
-/** Console navigation. Collapses to icons on desktop and becomes a sheet on mobile. */
+/**
+ * Clean W3Schools-inspired navigation sidebar.
+ * Neutral surface with crisp standalone dark icons and restrained emerald active outline.
+ */
 export function AppSidebar({ roleSlugs }: AppSidebarProps) {
   const pathname = usePathname();
   const reduceMotion = useShouldReduceMotion();
   const isStudent = roleSlugs.includes("student");
-  // Admins get grouped subsections (System / Academic / Finance); the other
-  // consoles keep one flat list under a single "Navigate" heading.
   const sections =
     resolveConsole(roleSlugs) === "admin"
       ? adminNavSections()
       : [{ label: "Navigate", items: navItemsFor(roleSlugs) }];
 
   return (
-    <Sidebar collapsible="icon">
-      {/*
-        A soft vertical sheen over `--sidebar` so the blue reads as a surface
-        rather than a flat block. Decorative only: it never takes pointer events.
-      */}
-      <div className="relative flex h-full w-full flex-col bg-gradient-to-b from-white/[0.08] via-transparent to-black/[0.18]">
-        <SidebarHeader>
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar">
+      <div className="flex h-full w-full flex-col bg-sidebar text-sidebar-foreground">
+        <SidebarHeader className="border-b border-sidebar-border/70 px-3 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" asChild tooltip="Tusome">
-                <Link href={consoleHome(roleSlugs)}>
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-gold text-sr-on-accent ring-1 ring-white/30">
-                    <GraduationCap className="size-4" aria-hidden />
-                  </span>
-                  <span className="flex min-w-0 flex-col gap-1 leading-none group-data-[collapsible=icon]:hidden">
-                    <span className="truncate font-heading text-sm font-semibold">
+              <SidebarMenuButton size="lg" asChild tooltip="Tusome" className="hover:bg-sidebar-accent">
+                <Link href={consoleHome(roleSlugs)} className="flex items-center gap-2.5">
+                  <GraduationCapMark className="h-6 w-7 shrink-0" />
+                  <span className="flex min-w-0 flex-col gap-0.5 leading-none group-data-[collapsible=icon]:hidden">
+                    <span className="truncate font-display text-2xl leading-none tracking-tight text-foreground">
                       Tusome
                     </span>
-                    <span className="truncate text-xs font-normal text-sidebar-foreground/80">
+                    <span className="truncate text-[11px] font-medium text-muted-foreground">
                       {primaryRole(roleSlugs)} console
                     </span>
                   </span>
@@ -74,15 +70,15 @@ export function AppSidebar({ roleSlugs }: AppSidebarProps) {
           </SidebarMenu>
         </SidebarHeader>
 
-        <SidebarContent>
+        <SidebarContent className="px-1.5 py-2">
           <nav aria-label="Console">
             {sections.map((section) => (
               <SidebarGroup key={section.label}>
-                <SidebarGroupLabel className="text-sidebar-foreground/80">
+                <SidebarGroupLabel className="px-2.5 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                   {section.label}
                 </SidebarGroupLabel>
                 <SidebarGroupContent>
-                  <SidebarMenu>
+                  <SidebarMenu className="gap-0.5">
                     {section.items.map((item) => {
                       const Icon = item.icon;
                       const active = isNavItemActive(pathname, item);
@@ -94,29 +90,37 @@ export function AppSidebar({ roleSlugs }: AppSidebarProps) {
                             isActive={active}
                             tooltip={item.label}
                             className={cn(
-                              "relative isolate data-active:bg-transparent",
-                              "data-active:text-sr-on-accent",
-                              "data-active:hover:bg-transparent data-active:hover:text-sr-on-accent",
-                              "data-active:active:text-sr-on-accent",
-                              "focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar",
+                              "relative isolate h-9 rounded-lg px-2.5 font-medium text-sidebar-foreground transition-colors",
+                              "hover:bg-sidebar-accent hover:text-foreground",
+                              "data-active:bg-transparent data-active:text-[#13502D] dark:data-active:text-[#1FD15E]",
+                              "data-active:hover:bg-transparent",
                             )}
                           >
                             <MotionLink
                               href={item.href}
                               aria-current={active ? "page" : undefined}
-                              whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                               transition={spring.press}
                             >
                               {active ? (
                                 <motion.span
                                   aria-hidden
                                   layoutId={NAV_PILL_LAYOUT_ID}
-                                  className="absolute inset-0 -z-10 rounded-md bg-brand-gold shadow-sm shadow-black/20"
+                                  className="absolute inset-0 -z-10 rounded-lg border border-[#15B54D]/45 bg-[#15B54D]/10"
                                   transition={spring.selection}
                                 />
                               ) : null}
-                              <Icon aria-hidden />
-                              <span>{item.label}</span>
+                              <Icon
+                                className={cn(
+                                  "size-[18px] shrink-0",
+                                  active
+                                    ? "text-[#15B54D]"
+                                    : "text-foreground/80",
+                                )}
+                                strokeWidth={1.75}
+                                aria-hidden
+                              />
+                              <span className="text-[13.5px]">{item.label}</span>
                             </MotionLink>
                           </SidebarMenuButton>
                         </SidebarMenuItem>
@@ -137,42 +141,32 @@ export function AppSidebar({ roleSlugs }: AppSidebarProps) {
   );
 }
 
-/**
- * The student's current plan, pinned to the rail so the page that changes it is
- * always one click away. Rendered only for students — admins and tutors have no
- * subscription, and the query would 403 for them.
- */
 function StudentPlanCard() {
   const { data, isPending, isError } = useMySubscription();
   const subscription = data?.subscription ?? null;
 
   return (
-    <SidebarFooter className="group-data-[collapsible=icon]:hidden">
-      <div className="rounded-xl border border-sidebar-border bg-white/10 p-3">
+    <SidebarFooter className="border-t border-sidebar-border/70 p-3 group-data-[collapsible=icon]:hidden">
+      <div className="rounded-xl border border-border bg-sr-tint p-3">
         <div className="flex items-start gap-2.5">
-          <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-gold text-sr-on-accent">
-            <Crown className="size-4" aria-hidden />
-          </span>
+          <Crown className="mt-0.5 size-4 shrink-0 text-foreground" strokeWidth={1.75} aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium uppercase tracking-wide text-sidebar-foreground/80">
-              Your subscription
+            <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+              Subscription
             </p>
             {isPending ? (
-              <span className="mt-1 block h-4 w-24 animate-pulse rounded bg-white/20" />
+              <span className="mt-1 block h-4 w-24 animate-pulse rounded bg-muted" />
             ) : (
-              <p className="truncate text-sm font-semibold">
+              <p className="truncate text-sm font-semibold text-foreground">
                 {isError ? "Unavailable" : (subscription?.display_name ?? "No active subjects")}
               </p>
             )}
             {subscription ? (
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <SubscriptionStatusBadge
-                  status={subscription.status}
-                  className="border-transparent bg-white/20 text-sidebar-foreground"
-                />
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                <SubscriptionStatusBadge status={subscription.status} />
                 {subscription.days_remaining !== null ? (
-                  <span className="text-xs text-sidebar-foreground/85">
-                    {subscription.days_remaining} days left
+                  <span className="text-xs text-muted-foreground">
+                    {subscription.days_remaining}d left
                   </span>
                 ) : null}
               </div>
@@ -182,7 +176,7 @@ function StudentPlanCard() {
         <Button
           asChild
           size="sm"
-          className="mt-3 w-full bg-brand-gold text-sr-on-accent hover:bg-brand-gold/90 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
+          className="mt-3 h-8 w-full rounded-lg border border-[#13502D]/20 bg-[#FFD926] text-xs font-semibold text-[#092414] hover:bg-[#F5CC14]"
         >
           <Link href="/student/subscription">
             {subscription ? "Manage subscription" : "Choose subjects"}
@@ -192,5 +186,3 @@ function StudentPlanCard() {
     </SidebarFooter>
   );
 }
-
-

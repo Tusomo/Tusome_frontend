@@ -18,7 +18,7 @@ import { LiveClassStrip } from "@/components/classes/live-class-strip";
 import { DashboardResourceCard } from "@/components/console/dashboard-resource-card";
 import { PageHeader } from "@/components/console/page-header";
 import { QuickAccess, type QuickAccessItem } from "@/components/console/quick-access";
-import { LoadingBlock } from "@/components/console/query-state";
+import { DashboardSkeleton } from "@/components/console/query-state";
 import { StatCard } from "@/components/console/stat-card";
 import { TutorStatusBadge } from "@/components/console/status-badge";
 import { UpcomingActivities } from "@/components/console/upcoming-activities";
@@ -42,21 +42,11 @@ const LIVE_REFRESH_MS = 60_000;
 export function TutorDashboardView() {
   const { data, isPending, isError } = useDashboard({ refetchInterval: LIVE_REFRESH_MS });
 
-  if (isPending) {
+  if (isPending || isError || !data || data.role !== "tutor") {
     return (
       <div className="space-y-6">
         <PageHeader eyebrow="Tutor" title="Your teaching dashboard" />
-        <LoadingBlock rows={4} label="Loading your dashboard" />
-      </div>
-    );
-  }
-
-  if (isError || !data || data.role !== "tutor") {
-    return (
-      <div className="space-y-6">
-        <PageHeader eyebrow="Tutor" title="Your teaching dashboard" />
-        {/* Keep the skeleton up instead of an error banner while the API retries. */}
-        <LoadingBlock rows={4} label="Loading your dashboard" />
+        <DashboardSkeleton label="Loading your dashboard" />
       </div>
     );
   }

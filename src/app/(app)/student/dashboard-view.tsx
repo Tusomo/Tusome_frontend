@@ -2,17 +2,19 @@
 
 import {
   ArrowRight,
+  Award,
   BookOpen,
   Bot,
   CirclePlay,
   ClipboardCheck,
+  Clock,
+  Compass,
   CreditCard,
   Eye,
   GraduationCap,
   History,
   LibraryBig,
   Lock,
-  Sparkles,
   Target,
   TrendingUp,
   Trophy,
@@ -29,7 +31,7 @@ import { KpiCard } from "@/components/console/kpi-card";
 import { PageHeader } from "@/components/console/page-header";
 import { ProgressBar } from "@/components/console/progress-bar";
 import { QuickAccess, type QuickAccessItem } from "@/components/console/quick-access";
-import { EmptyBlock, LoadingBlock } from "@/components/console/query-state";
+import { DashboardSkeleton, EmptyBlock } from "@/components/console/query-state";
 import { ResourcePreview } from "@/components/console/resource-preview";
 import { RESOURCE_TYPE_ICONS, RESOURCE_TYPE_LABELS } from "@/components/console/resource-card";
 import { ScoreRing } from "@/components/console/score-ring";
@@ -138,9 +140,9 @@ function SectionHead({
       <div className="min-w-0 space-y-0.5">
         <h2
           id={id}
-          className="flex items-center gap-2 font-heading text-lg font-semibold tracking-tight"
+          className="flex items-center gap-2.5 font-display text-2xl leading-tight tracking-tight text-foreground sm:text-[1.75rem]"
         >
-          <Icon className="size-4 text-primary" aria-hidden />
+          <Icon className="size-5 shrink-0 text-foreground" strokeWidth={1.75} aria-hidden />
           {title}
         </h2>
         {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
@@ -149,7 +151,7 @@ function SectionHead({
         (href ? (
           <Link
             href={href}
-            className="inline-flex items-center gap-1 rounded-md text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-[#13502D] hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-[#1FD15E]"
           >
             {linkLabel}
             <ArrowRight className="size-3.5" aria-hidden />
@@ -159,44 +161,18 @@ function SectionHead({
   );
 }
 
-const ACTIVITY_TONES = {
-  primary: {
-    wash: "from-primary/10",
-    tile: "bg-primary/10 text-primary",
-    ring: "hover:ring-primary/30",
-  },
-  purple: {
-    wash: "from-sr-purple/15",
-    tile: "bg-sr-purple/10 text-sr-purple",
-    ring: "hover:ring-sr-purple/35",
-  },
-  green: {
-    wash: "from-sr-green/15",
-    tile: "bg-sr-green/10 text-sr-green",
-    ring: "hover:ring-sr-green/35",
-  },
-  orange: {
-    wash: "from-sr-orange/20",
-    tile: "bg-sr-orange/15 text-sr-orange",
-    ring: "hover:ring-sr-orange/35",
-  },
-  pink: {
-    wash: "from-sr-pink/15",
-    tile: "bg-sr-pink/15 text-sr-pink",
-    ring: "hover:ring-sr-pink/40",
-  },
-  gold: {
-    wash: "from-brand-gold/20",
-    tile: "bg-brand-gold/20 text-brand-ink",
-    ring: "hover:ring-brand-gold/40",
-  },
+const ACTIVITY_BORDERS = {
+  primary: "hover:border-[#15B54D]/60",
+  purple: "hover:border-[#15B54D]/60",
+  green: "hover:border-[#15B54D]/60",
+  orange: "hover:border-[#FFD926]",
+  pink: "hover:border-[#15B54D]/60",
+  gold: "hover:border-[#FFD926]",
 } as const;
 
 /**
- * Colour-blocked card for the "what is next" strip.
- *
- * Every card renders real report data; when a feed is empty the card says so
- * instead of showing a decorative placeholder.
+ * Clean W3Schools-style activity tile: neutral card surface, standalone dark
+ * icon (zero background box), and crisp border hover affordance.
  */
 function ActivityCard({
   tone,
@@ -207,7 +183,7 @@ function ActivityCard({
   badge,
   action,
 }: {
-  tone: keyof typeof ACTIVITY_TONES;
+  tone: keyof typeof ACTIVITY_BORDERS;
   icon: LucideIcon;
   eyebrow: string;
   title: string;
@@ -215,36 +191,35 @@ function ActivityCard({
   badge?: string;
   action?: ReactNode;
 }) {
-  const palette = ACTIVITY_TONES[tone];
-
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card p-4 ring-1 ring-foreground/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm motion-reduce:hover:translate-y-0",
-        palette.ring,
+        "group flex h-full flex-col rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm motion-reduce:hover:translate-y-0",
+        ACTIVITY_BORDERS[tone],
       )}
     >
-      <div
-        aria-hidden
-        className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b to-transparent",
-          palette.wash,
-        )}
-      />
-      <div className="relative flex items-start justify-between gap-2">
-        <span className={cn("flex size-9 items-center justify-center rounded-xl", palette.tile)}>
-          <Icon className="size-4" aria-hidden />
-        </span>
-        {badge ? <Badge variant="secondary">{badge}</Badge> : null}
+      <div className="flex items-center justify-between gap-2">
+        <Icon
+          className="size-5 text-foreground transition-colors group-hover:text-[#15B54D]"
+          strokeWidth={1.75}
+          aria-hidden
+        />
+        {badge ? (
+          <Badge variant="outline" className="border-border bg-sr-tint text-xs font-medium">
+            {badge}
+          </Badge>
+        ) : null}
       </div>
-      <p className="relative mt-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+      <p className="mt-3 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
         {eyebrow}
       </p>
-      <h3 className="relative mt-1 line-clamp-2 font-heading text-sm font-semibold leading-snug">
+      <h3 className="mt-1 line-clamp-2 font-display text-xl leading-snug text-foreground">
         {title}
       </h3>
-      <p className="relative mt-1 line-clamp-3 text-xs text-muted-foreground">{description}</p>
-      {action ? <div className="relative mt-auto pt-3">{action}</div> : null}
+      <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
+        {description}
+      </p>
+      {action ? <div className="mt-auto pt-3.5">{action}</div> : null}
     </article>
   );
 }
@@ -462,7 +437,7 @@ function AccessAlerts({ report }: { report: StudentReport }) {
   if (trialEnding) {
     alerts.push(
       <Alert key="trial-ending">
-        <Sparkles className="size-4" aria-hidden />
+        <Clock className="size-4 text-foreground" strokeWidth={1.75} aria-hidden />
         <AlertTitle>Your free trial ends soon</AlertTitle>
         <AlertDescription>
           {trialCountdown(subscription.trial_seconds_remaining)}
@@ -511,10 +486,10 @@ function PlanCard({ subscription }: { subscription: StudentReport["subscription"
         }.`;
 
   return (
-    <Card className="h-full">
+    <Card className="h-full rounded-xl border border-border bg-card ring-0 shadow-none">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <CreditCard className="size-4 text-primary" aria-hidden />
+        <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+          <CreditCard className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
           Your subscription
         </CardTitle>
         <CardDescription>Access to classes and resources.</CardDescription>
@@ -547,10 +522,10 @@ function PlanCard({ subscription }: { subscription: StudentReport["subscription"
 
 function RecentActivityCard({ entries }: { entries: StudentReport["recent_activity"] }) {
   return (
-    <Card className="h-full">
+    <Card className="h-full rounded-xl border border-border bg-card ring-0 shadow-none">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <History className="size-4 text-primary" aria-hidden />
+        <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+          <History className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
           Recent activity
         </CardTitle>
         <CardDescription>Downloads and sessions you triggered.</CardDescription>
@@ -588,21 +563,11 @@ export function StudentDashboardView({
 }) {
   const { data, isPending, isError } = useDashboard();
 
-  if (isPending) {
+  if (isPending || isError || !data || data.role !== "student") {
     return (
       <div className="space-y-6">
         <PageHeader eyebrow="Student" title="Your revision space" />
-        <LoadingBlock rows={4} label="Loading your dashboard" />
-      </div>
-    );
-  }
-
-  if (isError || !data || data.role !== "student") {
-    return (
-      <div className="space-y-6">
-        <PageHeader eyebrow="Student" title="Your revision space" />
-        {/* Keep the skeleton up instead of an error banner while the API retries. */}
-        <LoadingBlock rows={4} label="Loading your dashboard" />
+        <DashboardSkeleton label="Loading your dashboard" />
       </div>
     );
   }
@@ -635,7 +600,7 @@ export function StudentDashboardView({
         totals.published_resources,
         "published resource",
       )} ready across the catalogue — choose your subjects to personalise this space.`;
-  const LatestIcon = latestResource ? RESOURCE_TYPE_ICONS[latestResource.content_type] : Sparkles;
+  const LatestIcon = latestResource ? RESOURCE_TYPE_ICONS[latestResource.content_type] : BookOpen;
 
   return (
     <div className="space-y-8">
@@ -703,8 +668,8 @@ export function StudentDashboardView({
       <section className="space-y-4" aria-labelledby="learning-heading">
         <SectionHead
           id="learning-heading"
-          icon={Sparkles}
-          title="Your learning today"
+          icon={Compass}
+          title="My learning today"
           description="Jump back in, or check what is coming up next."
           href="/student/resources"
           linkLabel="Browse resources"
@@ -830,10 +795,10 @@ export function StudentDashboardView({
       </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <Card className="rounded-xl border border-border bg-card ring-0 shadow-none lg:col-span-2">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Target className="size-4 text-primary" aria-hidden />
+            <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+              <Target className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
               Academic performance
             </CardTitle>
             <CardDescription>
@@ -875,21 +840,21 @@ export function StudentDashboardView({
             </div>
 
             <div className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
-              <div className="rounded-lg bg-sr-sky/70 p-3">
+              <div className="rounded-lg border border-border bg-sr-tint p-3.5">
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                   By subject
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Per-subject averages are not reported on this dashboard yet.
                 </p>
-                <Button asChild variant="link" size="sm" className="mt-1 h-auto px-0">
+                <Button asChild variant="link" size="sm" className="mt-1 h-auto px-0 text-[#13502D] dark:text-[#1FD15E]">
                   <Link href="/student/results">
                     Open results
                     <ArrowRight className="size-3.5" aria-hidden />
                   </Link>
                 </Button>
               </div>
-              <div className="rounded-lg bg-sr-sky/70 p-3">
+              <div className="rounded-lg border border-border bg-sr-tint p-3.5">
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                   Recent results
                 </p>
@@ -898,7 +863,7 @@ export function StudentDashboardView({
                     ? "Your latest marks and feedback live in Results."
                     : "No marked assessments yet."}
                 </p>
-                <Button asChild variant="link" size="sm" className="mt-1 h-auto px-0">
+                <Button asChild variant="link" size="sm" className="mt-1 h-auto px-0 text-[#13502D] dark:text-[#1FD15E]">
                   <Link href="/student/results">
                     View results
                     <ArrowRight className="size-3.5" aria-hidden />
@@ -970,7 +935,7 @@ export function StudentDashboardView({
             ? "Newest material in the subjects you chose."
             : "Newest material across the catalogue."
         }
-        icon={Sparkles}
+        icon={Award}
         resources={recommended}
         showBookmark
         href="/student/resources"

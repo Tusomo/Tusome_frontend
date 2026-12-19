@@ -42,16 +42,14 @@ export function ResourceCard({ resource, actions, footer, className }: ResourceC
   return (
     <article
       className={cn(
-        "flex h-full flex-col gap-3 rounded-2xl bg-card p-5 ring-1 ring-foreground/10",
+        "flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-5 transition-colors hover:border-[#15B54D]/45",
         className,
       )}
     >
       <div className="flex items-start gap-3">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <Icon className="size-5" aria-hidden />
-        </span>
+        <Icon className="mt-0.5 size-5 shrink-0 text-foreground" strokeWidth={1.75} aria-hidden />
         <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="truncate font-heading text-sm font-semibold leading-tight">
+          <h3 className="truncate font-display text-lg font-normal leading-tight text-foreground">
             {resource.title}
           </h3>
           <p className="truncate text-xs text-muted-foreground">

@@ -1,13 +1,13 @@
 "use client";
 
-import { Sparkles, Wrench, type LucideIcon } from "lucide-react";
+import { FileText, Wrench, type LucideIcon } from "lucide-react";
 
 import { PageHeader } from "@/components/console/page-header";
 import { ToolLinkCard } from "@/components/tools/tool-link-card";
 import { TUTOR_TOOLS } from "@/lib/integrations/nibble";
 
 const TOOL_ICONS: Record<string, LucideIcon> = {
-  "exam-generator": Sparkles,
+  "exam-generator": FileText,
 };
 
 export function TutorToolsView() {

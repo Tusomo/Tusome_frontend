@@ -1,7 +1,7 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, CreditCard, Sparkles } from "lucide-react";
+import { ArrowLeft, Clock, CreditCard } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
@@ -299,7 +299,7 @@ export function CheckoutView({ subjectIds }: CheckoutViewProps) {
             <Card className="border-primary/40">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <Sparkles className="size-4 text-primary" aria-hidden />
+                  <Clock className="size-4 text-foreground" strokeWidth={1.75} aria-hidden />
                   Option B — start a {trialLength} free trial
                 </CardTitle>
               </CardHeader>
@@ -315,7 +315,7 @@ export function CheckoutView({ subjectIds }: CheckoutViewProps) {
                   disabled={startTrial.isPending}
                   className="w-full sm:w-auto"
                 >
-                  <Sparkles className="size-4" aria-hidden />
+                  <Clock className="size-4" strokeWidth={1.75} aria-hidden />
                   {startTrial.isPending ? "Starting trial…" : "Start 48-hour free trial"}
                 </Button>
               </CardContent>

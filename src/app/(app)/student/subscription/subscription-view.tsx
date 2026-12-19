@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Info, ShoppingBag, Sparkles } from "lucide-react";
+import { Clock, CreditCard, Info, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
 import { toast } from "sonner";
@@ -391,7 +391,7 @@ export function SubscriptionView() {
           <Card className="border-primary/40">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Sparkles className="size-4 text-primary" aria-hidden />
+                <Clock className="size-4 text-foreground" strokeWidth={1.75} aria-hidden />
                 Start your one-time free trial
               </CardTitle>
             </CardHeader>
@@ -406,7 +406,7 @@ export function SubscriptionView() {
                   disabled={selected.length === 0 || startTrial.isPending}
                   className="w-full sm:w-auto"
                 >
-                  <Sparkles className="size-4" aria-hidden />
+                  <Clock className="size-4" strokeWidth={1.75} aria-hidden />
                   {startTrial.isPending
                     ? "Starting trial…"
                     : selected.length === 0

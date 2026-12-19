@@ -4,7 +4,7 @@ import {
   CircleDollarSign,
   Download,
   ReceiptText,
-  Sparkles,
+  Clock,
   Wallet,
 } from "lucide-react";
 import * as React from "react";
@@ -173,7 +173,7 @@ export function ReportsView() {
             label="Free trials"
             value={data.trials.total}
             hint={`${data.trials.active} running · ${data.trials.converted} converted · ${data.trials.conversion_rate}% conversion`}
-            icon={Sparkles}
+            icon={Clock}
             href="/admin/subscriptions?status=trialing"
           />
         </div>

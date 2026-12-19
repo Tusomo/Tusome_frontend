@@ -17,44 +17,31 @@ type StatCardProps = {
   className?: string;
 };
 
-const TONES = {
-  default: "bg-primary/10 text-primary",
-  warning: "bg-brand-gold/25 text-brand-ink",
-  success: "bg-sr-green/10 text-sr-green",
-  muted: "bg-muted text-muted-foreground",
-} as const;
-
-/** A single honest metric; never render fabricated numbers. */
+/**
+ * Honest single-metric card with standalone dark icon (no icon background fill)
+ * and handwritten Neucha numeral display.
+ */
 export function StatCard({
   label,
   value,
   hint,
   description,
   icon: Icon,
-  tone = "default",
   href,
   className,
 }: StatCardProps) {
   const content = (
     <CardContent className="space-y-3 p-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           {label}
         </p>
         {Icon ? (
-          <span
-            className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-lg",
-              TONES[tone],
-            )}
-            aria-hidden
-          >
-            <Icon className="size-4" />
-          </span>
+          <Icon className="size-[18px] shrink-0 text-foreground" strokeWidth={1.75} aria-hidden />
         ) : null}
       </div>
       <div className="space-y-1">
-        <p className="font-heading text-2xl leading-none font-bold tabular-nums">{value}</p>
+        <p className="font-display text-3xl leading-none text-foreground tabular-nums">{value}</p>
         {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
         {description ? (
           <p className="text-xs text-muted-foreground">{description}</p>
@@ -66,15 +53,15 @@ export function StatCard({
   return (
     <Card
       className={cn(
-        "gap-0 transition-all duration-200",
-        href && "hover:bg-accent/40 hover:ring-primary/40 hover:shadow-sm",
+        "gap-0 rounded-xl border border-border bg-card py-0 ring-0 shadow-none transition-all duration-200",
+        href && "hover:-translate-y-0.5 hover:border-[#15B54D]/60 hover:shadow-sm motion-reduce:hover:translate-y-0",
         className,
       )}
     >
       {href ? (
         <Link
           href={href}
-          className="block rounded-2xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset focus-visible:outline-none"
+          className="block rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset focus-visible:outline-none"
         >
           {content}
         </Link>

@@ -15,11 +15,9 @@ type DashboardHeroProps = {
 };
 
 /**
- * Welcome panel for the student dashboard.
- *
- * The decorative shapes are `aria-hidden` and the gradient is built from the
- * primary token, so the panel keeps its contrast in both light and dark themes
- * without hardcoded palette values on text.
+ * Clean W3Schools Pathfinder–inspired greeting panel for the student dashboard.
+ * Neutral card surface (no shouting green background), Neucha display greeting,
+ * standalone dark icons, and emerald/yellow accents strictly on primary controls.
  */
 export function DashboardHero({
   firstName,
@@ -29,90 +27,88 @@ export function DashboardHero({
   subjects,
   summary,
 }: DashboardHeroProps) {
-  const visibleSubjects = subjects.slice(0, 5);
+  const visibleSubjects = subjects.slice(0, 6);
   const hiddenSubjectCount = Math.max(0, subjects.length - visibleSubjects.length);
 
   return (
     <section
       aria-labelledby="dashboard-greeting"
-      className="relative isolate overflow-hidden rounded-2xl bg-primary p-5 text-primary-foreground shadow-sm sm:p-7"
+      className="rounded-xl border border-border bg-card p-5 sm:p-6"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-24 -right-16 size-64 rounded-full bg-brand-gold/25 blur-3xl" />
-        <div className="absolute -bottom-28 -left-12 size-60 rounded-full bg-primary-foreground/10 blur-3xl" />
-        <div className="absolute top-1/2 right-1/4 size-48 -translate-y-1/2 rounded-full border border-primary-foreground/10" />
-      </div>
-
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold tracking-[0.18em] text-primary-foreground/70 uppercase">
-            Student · {levelLabel ?? "Level not set"}
-          </p>
-          <h1
-            id="dashboard-greeting"
-            className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            {greeting}, {firstName || "there"}
-          </h1>
-          <p className="max-w-xl text-sm text-primary-foreground/80">{summary}</p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1
+              id="dashboard-greeting"
+              className="font-display text-3xl leading-none tracking-tight text-foreground sm:text-4xl"
+            >
+              {greeting}, {firstName || "there"}!
+            </h1>
+            <span className="inline-flex items-center rounded-md border border-[#15B54D]/35 bg-[#15B54D]/10 px-2.5 py-0.5 text-xs font-semibold text-[#13502D] dark:text-[#1FD15E]">
+              {levelLabel ?? "Level not set"}
+            </span>
+          </div>
+
+          <p className="max-w-xl text-sm text-muted-foreground">{summary}</p>
 
           {subjects.length > 0 ? (
-            <ul className="flex flex-wrap items-center gap-1.5 pt-1">
+            <ul className="flex flex-wrap items-center gap-1.5">
               {visibleSubjects.map((subject) => (
                 <li
                   key={subject.id}
-                  className="rounded-full bg-primary-foreground/10 px-2.5 py-1 text-xs font-medium ring-1 ring-primary-foreground/15"
+                  className="rounded-md border border-border bg-sr-tint px-2.5 py-1 text-xs font-medium text-foreground"
                 >
                   {subject.name}
                 </li>
               ))}
               {hiddenSubjectCount > 0 ? (
-                <li className="rounded-full bg-primary-foreground/10 px-2.5 py-1 text-xs font-medium ring-1 ring-primary-foreground/15">
+                <li className="rounded-md border border-border bg-sr-tint px-2.5 py-1 text-xs font-medium text-muted-foreground">
                   +{hiddenSubjectCount} more
                 </li>
               ) : null}
             </ul>
           ) : (
-            <p className="inline-flex rounded-full bg-primary-foreground/10 px-2.5 py-1 text-xs font-medium ring-1 ring-primary-foreground/15">
+            <p className="inline-flex rounded-md border border-dashed border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
               Add your subjects to personalise this space
             </p>
           )}
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className="flex flex-wrap items-center gap-2.5 lg:flex-col lg:items-end">
+          <div className="flex items-center gap-2.5">
             <Button
               asChild
-              size="lg"
-              className="h-10 bg-brand-gold px-4 text-sr-on-accent hover:bg-brand-gold/90"
+              size="default"
+              className="h-9 rounded-lg bg-[#15B54D] px-4 text-sm font-semibold text-white hover:bg-[#12A043]"
             >
               <Link href="/student/resources">
-                <LibraryBig className="size-4" aria-hidden />
+                <LibraryBig className="size-4" strokeWidth={1.75} aria-hidden />
                 Continue learning
               </Link>
             </Button>
             <Button
               asChild
-              size="lg"
-              variant="secondary"
-              className="h-10 bg-primary-foreground/10 px-4 text-primary-foreground ring-1 ring-primary-foreground/20 hover:bg-primary-foreground/20"
+              size="default"
+              variant="outline"
+              className="h-9 rounded-lg border-border bg-background px-4 text-sm font-medium text-foreground hover:border-[#15B54D]/60 hover:bg-muted/50"
             >
               <Link href="/student/profile">
-                <UserCog className="size-4" aria-hidden />
+                <UserCog className="size-4 text-foreground" strokeWidth={1.75} aria-hidden />
                 My studies
               </Link>
             </Button>
           </div>
-        </div>
 
-        <div className="flex shrink-0 items-center gap-3 self-start rounded-xl bg-primary-foreground/10 px-3 py-2 ring-1 ring-primary-foreground/15">
-          <span
-            aria-hidden
-            className="flex size-10 items-center justify-center rounded-full bg-primary-foreground/15 text-sm font-semibold tracking-wide ring-2 ring-primary-foreground/25"
-          >
-            {initials || "SR"}
-          </span>
-          <div className="text-xs leading-tight">
-            <p className="font-semibold">{firstName || "Student"}</p>
-            <p className="text-primary-foreground/70">{levelLabel ?? "Level not set"}</p>
+          <div className="hidden items-center gap-2 text-xs text-muted-foreground lg:flex">
+            <span
+              aria-hidden
+              className="flex size-6 items-center justify-center rounded-full border border-[#FFD926] bg-[#FFD926]/20 text-[11px] font-bold text-foreground"
+            >
+              {initials || "TU"}
+            </span>
+            <span>
+              {firstName || "Student"} · {levelLabel ?? "Level not set"}
+            </span>
           </div>
         </div>
       </div>

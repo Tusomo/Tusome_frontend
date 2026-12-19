@@ -7,18 +7,18 @@ type PageHeaderProps = {
   actions?: ReactNode;
 };
 
-/** Consistent console page heading with an optional action slot. */
+/** Consistent console page heading using Neucha display typography. */
 export function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="space-y-1">
         {eyebrow ? (
           <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-            <span aria-hidden className="h-3.5 w-1 rounded-full bg-brand-gold" />
+            <span aria-hidden className="h-3.5 w-1 rounded-full bg-[#FFD926]" />
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h1 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-4xl">
           {title}
         </h1>
         {description ? (

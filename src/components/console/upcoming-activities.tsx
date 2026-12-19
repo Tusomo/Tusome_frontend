@@ -1,4 +1,4 @@
-import { CalendarClock, Clock } from "lucide-react";
+import { CalendarClock, ClipboardCheck, Video } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -88,10 +88,10 @@ export function UpcomingActivities({
     .slice(0, limit);
 
   return (
-    <Card>
+    <Card className="rounded-xl border border-border bg-card ring-0 shadow-none">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <CalendarClock className="size-4 text-primary" aria-hidden />
+        <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+          <CalendarClock className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
           Upcoming activities
         </CardTitle>
         <CardDescription>{description}</CardDescription>
@@ -100,20 +100,22 @@ export function UpcomingActivities({
         {items.length === 0 ? (
           <p className="text-sm text-muted-foreground">{emptyMessage}</p>
         ) : (
-          <ol className="space-y-3">
+          <ol className="divide-y divide-border">
             {items.map((item) => (
-              <li key={`${item.kind}-${item.id}`} className="flex gap-3">
+              <li key={`${item.kind}-${item.id}`} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
                 <span
                   className={
                     item.live
-                      ? "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive"
-                      : item.kind === "class"
-                        ? "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
-                        : "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-gold/25 text-brand-ink"
+                      ? "mt-0.5 shrink-0 text-destructive"
+                      : "mt-0.5 shrink-0 text-foreground"
                   }
                   aria-hidden
                 >
-                  <Clock className="size-4" />
+                  {item.kind === "class" ? (
+                    <Video className="size-4" strokeWidth={1.75} />
+                  ) : (
+                    <ClipboardCheck className="size-4" strokeWidth={1.75} />
+                  )}
                 </span>
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2">

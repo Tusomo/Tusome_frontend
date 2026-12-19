@@ -57,21 +57,26 @@ export function DashboardResourceCard({
   }
 
   const title = href ? (
-    <Link href={href} className="line-clamp-2 font-heading font-semibold leading-snug hover:underline">
+    <Link
+      href={href}
+      className="line-clamp-2 font-display text-lg font-normal leading-snug text-foreground hover:underline"
+    >
       {resource.title}
     </Link>
   ) : (
-    <h3 className="line-clamp-2 font-heading font-semibold leading-snug">{resource.title}</h3>
+    <h3 className="line-clamp-2 font-display text-lg font-normal leading-snug text-foreground">
+      {resource.title}
+    </h3>
   );
 
   return (
     <article
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10 transition-colors hover:ring-primary/30",
+        "flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-[#15B54D]/45",
         className,
       )}
     >
-      <div className="relative aspect-video w-full shrink-0 bg-muted">
+      <div className="relative aspect-video w-full shrink-0 border-b border-border bg-muted/40">
         {thumbnail ? (
           <Image
             src={thumbnail}
@@ -83,13 +88,13 @@ export function DashboardResourceCard({
           />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center">
-            <Icon className="size-8 text-muted-foreground/60" aria-hidden />
+            <Icon className="size-8 text-foreground/65" strokeWidth={1.6} aria-hidden />
           </span>
         )}
 
         <Badge
-          variant="secondary"
-          className="absolute top-2 left-2 bg-background/90 backdrop-blur"
+          variant="outline"
+          className="absolute top-2.5 left-2.5 border-border bg-card/95 text-foreground backdrop-blur"
         >
           {resource.content_type_label}
         </Badge>
@@ -97,9 +102,9 @@ export function DashboardResourceCard({
         {showBookmark ? (
           <Button
             type="button"
-            variant="secondary"
-            size="icon-lg"
-            className="absolute top-2 right-2 bg-background/90 backdrop-blur"
+            variant="ghost"
+            size="icon-sm"
+            className="absolute top-2 right-2 text-foreground hover:bg-transparent hover:text-[#15B54D]"
             aria-label={
               saved ? `Remove ${resource.title} from saved` : `Save ${resource.title}`
             }
@@ -109,7 +114,8 @@ export function DashboardResourceCard({
             onClick={handleToggle}
           >
             <Bookmark
-              className={cn("size-4", saved && "fill-current text-primary")}
+              className={cn("size-4", saved && "fill-current text-[#15B54D]")}
+              strokeWidth={1.75}
               aria-hidden
             />
           </Button>

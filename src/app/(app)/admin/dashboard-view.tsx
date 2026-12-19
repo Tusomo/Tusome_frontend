@@ -19,7 +19,7 @@ import Link from "next/link";
 import { LiveClassStrip } from "@/components/classes/live-class-strip";
 import { PageHeader } from "@/components/console/page-header";
 import { QuickAccess, type QuickAccessItem } from "@/components/console/quick-access";
-import { LoadingBlock } from "@/components/console/query-state";
+import { DashboardSkeleton } from "@/components/console/query-state";
 import { StatCard } from "@/components/console/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -68,25 +68,11 @@ const QUICK_ACCESS: QuickAccessItem[] = [
 export function AdminDashboardView() {
   const { data, isPending, isError } = useDashboard({ refetchInterval: LIVE_REFRESH_MS });
 
-  if (isPending) {
+  if (isPending || isError || !data || data.role !== "admin") {
     return (
       <div className="space-y-6">
         <PageHeader eyebrow="Admin" title="Operations overview" />
-        <LoadingBlock rows={4} label="Loading platform overview" />
-      </div>
-    );
-  }
-
-  if (isError || !data || data.role !== "admin") {
-    return (
-      <div className="space-y-6">
-        <PageHeader eyebrow="Admin" title="Operations overview" />
-        {/*
-          Keep showing progress instead of an error banner: a slow or briefly
-          failing overview retries in the background, and a skeleton reads as
-          "still working" rather than a dead end the admin has to dismiss.
-        */}
-        <LoadingBlock rows={4} label="Loading platform overview" />
+        <DashboardSkeleton label="Loading platform overview" />
       </div>
     );
   }

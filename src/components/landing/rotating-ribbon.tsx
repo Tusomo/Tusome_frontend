@@ -32,9 +32,10 @@ export function RotatingRibbon({ items, className }: RotatingRibbonProps) {
                 key={`${loopIndex}-${idx}-${item}`}
                 className="inline-flex items-center gap-3 text-[13px] font-semibold tracking-wide sm:text-sm"
               >
-                <span aria-hidden="true" className="text-[#FFD926]">
-                  ✦
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-full bg-[#FFD926]"
+                />
                 <span>{item}</span>
               </li>
             ))}

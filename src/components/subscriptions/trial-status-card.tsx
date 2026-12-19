@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Sparkles } from "lucide-react";
+import { Clock } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
 
@@ -44,7 +44,7 @@ export function TrialStatusCard({ trial }: { trial: TrialSummary }) {
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 space-y-0">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="size-4 text-primary" aria-hidden />
+            <Clock className="size-4 text-foreground" strokeWidth={1.75} aria-hidden />
             Free trial
           </CardTitle>
           <p className="text-sm text-muted-foreground">

@@ -61,16 +61,14 @@ export function ConfirmDialog({
           <span
             aria-hidden
             className={cn(
-              "flex size-10 items-center justify-center rounded-xl",
-              destructive
-                ? "bg-destructive/10 text-destructive"
-                : "bg-brand-gold/25 text-brand-ink",
+              "inline-flex shrink-0",
+              destructive ? "text-destructive" : "text-foreground",
             )}
           >
             {destructive ? (
-              <TriangleAlert className="size-5" />
+              <TriangleAlert className="size-5" strokeWidth={1.75} />
             ) : (
-              <CircleHelp className="size-5" />
+              <CircleHelp className="size-5" strokeWidth={1.75} />
             )}
           </span>
           <div className="space-y-2 pr-6">
