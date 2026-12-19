@@ -18,7 +18,6 @@ import { Label } from "@/components/ui/label";
 import { ApiRequestError, apiRequest, toFieldErrors } from "@/lib/api/client";
 import type { User } from "@/lib/api/types";
 import { destinationFor } from "@/lib/auth/roles";
-import { DEMO_ACCOUNTS, DEMO_PASSWORD, isDemoMode } from "@/lib/demo/config";
 import { loginSchema, type LoginValues } from "@/lib/validation/auth";
 
 const KNOWN_FIELDS = ["identifier", "password", "non_field_errors", "detail"] as const;
@@ -81,36 +80,6 @@ export function LoginForm() {
           <AlertDescription className="text-[#264D36]">
             Your session ended — it timed out, or the account signed in somewhere else. Sign in
             again to pick up where you left off.
-          </AlertDescription>
-        </Alert>
-      ) : null}
-
-      {isDemoMode() ? (
-        <Alert role="note" className="border-[#2D7A4D] bg-[#EAF6ED] text-[#13502D]">
-          <Info aria-hidden />
-          <AlertTitle>Demo mode</AlertTitle>
-          <AlertDescription className="text-[#264D36]">
-            <span>
-              This build runs on seeded demo data — no server needed. Pick an account and the
-              password <code className="font-mono font-semibold">{DEMO_PASSWORD}</code> is filled
-              in for you.
-            </span>
-            <ul className="mt-2 space-y-1">
-              {DEMO_ACCOUNTS.map((account) => (
-                <li key={account.id}>
-                  <button
-                    type="button"
-                    className="cursor-pointer font-medium text-[#13502D] underline underline-offset-2 hover:text-[#15B54D]"
-                    onClick={() => {
-                      form.setValue("identifier", account.email, { shouldValidate: true });
-                      form.setValue("password", DEMO_PASSWORD, { shouldValidate: true });
-                    }}
-                  >
-                    {account.label} · {account.email}
-                  </button>
-                </li>
-              ))}
-            </ul>
           </AlertDescription>
         </Alert>
       ) : null}
