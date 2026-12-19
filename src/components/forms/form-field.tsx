@@ -2,6 +2,7 @@
 
 import * as React from "react";
 
+import { PasswordInput } from "@/components/forms/password-input";
 import {
   Field,
   FieldDescription,
@@ -23,6 +24,7 @@ export function FormField({
   label,
   error,
   description,
+  type,
   ...inputProps
 }: FormFieldProps) {
   const describedBy = error
@@ -34,12 +36,22 @@ export function FormField({
   return (
     <Field data-invalid={Boolean(error)}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Input
-        id={id}
-        aria-invalid={Boolean(error)}
-        aria-describedby={describedBy}
-        {...inputProps}
-      />
+      {type === "password" ? (
+        <PasswordInput
+          id={id}
+          aria-invalid={Boolean(error)}
+          aria-describedby={describedBy}
+          {...inputProps}
+        />
+      ) : (
+        <Input
+          id={id}
+          type={type}
+          aria-invalid={Boolean(error)}
+          aria-describedby={describedBy}
+          {...inputProps}
+        />
+      )}
       {description ? (
         <FieldDescription id={`${id}-description`}>{description}</FieldDescription>
       ) : null}

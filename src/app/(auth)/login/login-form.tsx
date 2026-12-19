@@ -11,9 +11,9 @@ import { toast } from "sonner";
 import { AuthDivider, GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { FormError } from "@/components/forms/form-error";
 import { FormField } from "@/components/forms/form-field";
+import { PasswordInput } from "@/components/forms/password-input";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiRequestError, apiRequest, toFieldErrors } from "@/lib/api/client";
 import type { User } from "@/lib/api/types";
@@ -140,9 +140,8 @@ export function LoginForm() {
             Forgot password?
           </Link>
         </div>
-        <Input
+        <PasswordInput
           id="password"
-          type="password"
           autoComplete="current-password"
           placeholder="Your password"
           aria-invalid={Boolean(passwordError)}

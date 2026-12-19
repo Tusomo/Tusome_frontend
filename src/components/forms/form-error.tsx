@@ -16,9 +16,12 @@ export function FormError({ title = "Something went wrong", message, children }:
   if (!message && !children) return null;
 
   return (
-    <Alert variant="destructive">
-      <AlertCircle className="size-4" aria-hidden />
-      <AlertTitle>{title}</AlertTitle>
+    <Alert
+      variant="destructive"
+      className="border-red-300 bg-red-50 text-red-900 [&_[data-slot=alert-description]]:text-red-800"
+    >
+      <AlertCircle className="size-4 text-red-600" aria-hidden />
+      <AlertTitle className="font-semibold text-red-950">{title}</AlertTitle>
       <AlertDescription>{message ?? children}</AlertDescription>
     </Alert>
   );
