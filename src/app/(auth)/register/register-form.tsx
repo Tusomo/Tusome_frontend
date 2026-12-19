@@ -23,7 +23,7 @@ const FIELD_NAMES = [
 ] as const;
 
 const INPUT_CLASS =
-  "h-11 rounded-[12px] border-[#2D7A4D] bg-[#EAF6ED] text-[#092414] placeholder:text-[#547A63] dark:border-[#2D7A4D] dark:bg-[#EAF6ED] dark:text-[#092414]";
+  "h-9.5 rounded-[11px] border-[#2D7A4D] bg-[#EAF6ED] text-[#092414] placeholder:text-[#547A63] dark:border-[#2D7A4D] dark:bg-[#EAF6ED] dark:text-[#092414]";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -71,10 +71,10 @@ export function RegisterForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4" noValidate>
+    <form onSubmit={onSubmit} className="space-y-3" noValidate>
       <FormError message={formError} title="Could not create your account" />
 
-      <div className="grid gap-3.5 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         <FormField
           id="first_name"
           label="First name"
@@ -102,36 +102,41 @@ export function RegisterForm() {
         autoComplete="username"
         placeholder="you@example.com or 0772 123 456"
         className={INPUT_CLASS}
-        description="You will use this to sign in. Either works — you do not need both."
+        description="Either works — you do not need both."
         error={form.formState.errors.identifier?.message}
         {...form.register("identifier")}
       />
 
-      <FormField
-        id="password"
-        label="Password"
-        type="password"
-        autoComplete="new-password"
-        placeholder="••••••••••"
-        className={INPUT_CLASS}
-        description="At least 10 characters. Avoid common or purely numeric passwords."
-        error={form.formState.errors.password?.message}
-        {...form.register("password")}
-      />
-
-      <FormField
-        id="password_confirm"
-        label="Confirm password"
-        type="password"
-        autoComplete="new-password"
-        placeholder="••••••••••"
-        className={INPUT_CLASS}
-        error={form.formState.errors.password_confirm?.message}
-        {...form.register("password_confirm")}
-      />
+      <div className="space-y-1.5">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <FormField
+            id="password"
+            label="Password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="••••••••••"
+            className={INPUT_CLASS}
+            error={form.formState.errors.password?.message}
+            {...form.register("password")}
+          />
+          <FormField
+            id="password_confirm"
+            label="Confirm password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="••••••••••"
+            className={INPUT_CLASS}
+            error={form.formState.errors.password_confirm?.message}
+            {...form.register("password_confirm")}
+          />
+        </div>
+        <p className="text-xs text-[#264D36]">
+          At least 10 characters. Avoid common or purely numeric passwords.
+        </p>
+      </div>
 
       <SubmitButton
-        className="h-11 w-full rounded-full border border-[#13502D] bg-[#FFD926] text-sm font-semibold text-[#092414] transition-all hover:bg-[#F5CC14] active:scale-[0.98]"
+        className="h-10 w-full rounded-full border border-[#13502D] bg-[#FFD926] text-sm font-semibold text-[#092414] transition-all hover:bg-[#F5CC14] active:scale-[0.98]"
         pending={form.formState.isSubmitting}
       >
         Create free account
@@ -139,10 +144,10 @@ export function RegisterForm() {
 
       <AuthDivider label="or" />
 
-      <GoogleAuthButton />
+      <GoogleAuthButton className="h-10" />
 
-      <p className="text-center text-xs text-[#264D36]">
-        No card required. You can choose your subjects after your account is created.
+      <p className="text-center text-[11px] text-[#264D36]">
+        No card required. Pick your subjects after creating your account.
       </p>
     </form>
   );

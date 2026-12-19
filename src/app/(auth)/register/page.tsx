@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <AuthShell
+      compact
       eyebrow="Get started"
       title="Create your account"
       description="Set up a free account to track revision sessions and progress."
