@@ -617,7 +617,7 @@ export function StudentDashboardView({
 
       <section
         aria-label="Your totals"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+        className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"
       >
         <KpiCard
           label="Published resources"
@@ -662,6 +662,7 @@ export function StudentDashboardView({
           icon={Trophy}
           tone="gold"
           href="/student/results"
+          className="col-span-2 md:col-span-1"
         />
       </section>
 
@@ -795,7 +796,7 @@ export function StudentDashboardView({
       </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="rounded-xl border border-border bg-card ring-0 shadow-none lg:col-span-2">
+        <Card className="min-w-0 rounded-xl border border-border bg-card shadow-none ring-0 lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
               <Target className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
@@ -975,10 +976,12 @@ export function StudentDashboardView({
       />
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <RecentActivityCard entries={report.recent_activity} />
         </div>
-        <PlanCard subscription={report.subscription} />
+        <div className="min-w-0">
+          <PlanCard subscription={report.subscription} />
+        </div>
       </div>
 
       <QuickAccess

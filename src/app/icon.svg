@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tusome">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Tusome">
   <title>Tusome</title>
-  <rect width="64" height="64" rx="14" fill="#1565c0" />
-  <g
-    transform="translate(8 8) scale(2)"
-    fill="none"
-    stroke="#efbf04"
-    stroke-width="1.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
-    <path d="M22 10v6" />
-    <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FAFDFB" stroke="#13502D" stroke-width="2.5" />
+  <g transform="translate(8 14) scale(1.5)">
+    <path d="M16 2L2 8.5L16 15L30 8.5L16 2Z" fill="#13502D" />
+    <path d="M7 11.8V18.5C10 17.2 13 16.5 16 16.5C19 16.5 22 17.2 25 18.5V11.8L16 16L7 11.8Z" fill="#15B54D" />
+    <path d="M5 10V15" stroke="#13502D" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="5" cy="15.5" r="1.6" fill="#FFD926" />
+    <path d="M5 16.5L3.6 21.5H6.4L5 16.5Z" fill="#FFD926" />
   </g>
 </svg>

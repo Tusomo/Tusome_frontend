@@ -22,7 +22,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { consoleHome, primaryRole, resolveConsole } from "@/lib/auth/roles";
+import { primaryRole, resolveConsole } from "@/lib/auth/roles";
 import { adminNavSections, isNavItemActive, navItemsFor } from "@/lib/navigation";
 import { useMySubscription } from "@/lib/query/subscriptions";
 import { cn } from "@/lib/utils";
@@ -53,11 +53,20 @@ export function AppSidebar({ roleSlugs }: AppSidebarProps) {
         <SidebarHeader className="border-b border-sidebar-border/70 px-3 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" asChild tooltip="Tusome" className="hover:bg-sidebar-accent">
-                <Link href={consoleHome(roleSlugs)} className="flex items-center gap-2.5">
-                  <GraduationCapMark className="h-6 w-7 shrink-0" />
+              <SidebarMenuButton
+                size="lg"
+                asChild
+                tooltip="Tusome home"
+                className="h-auto rounded-lg px-2 py-2 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-[#15B54D]/45 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-1.5"
+              >
+                <Link
+                  href="/"
+                  aria-label="Tusome — go to landing page"
+                  className="flex items-center gap-3"
+                >
+                  <GraduationCapMark className="h-9 w-11 shrink-0 group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-7" />
                   <span className="flex min-w-0 flex-col gap-0.5 leading-none group-data-[collapsible=icon]:hidden">
-                    <span className="truncate font-display text-2xl leading-none tracking-tight text-foreground">
+                    <span className="truncate font-display text-[28px] leading-none tracking-tight text-foreground">
                       Tusome
                     </span>
                     <span className="truncate text-[11px] font-medium text-muted-foreground">

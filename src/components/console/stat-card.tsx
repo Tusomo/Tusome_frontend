@@ -31,20 +31,20 @@ export function StatCard({
   className,
 }: StatCardProps) {
   const content = (
-    <CardContent className="space-y-3 p-4">
+    <CardContent className="min-w-0 space-y-3 p-3.5 sm:p-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        <p className="min-w-0 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase sm:text-xs">
           {label}
         </p>
         {Icon ? (
           <Icon className="size-[18px] shrink-0 text-foreground" strokeWidth={1.75} aria-hidden />
         ) : null}
       </div>
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         <p className="font-display text-3xl leading-none text-foreground tabular-nums">{value}</p>
-        {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+        {hint ? <p className="text-xs break-words text-muted-foreground">{hint}</p> : null}
         {description ? (
-          <p className="text-xs text-muted-foreground">{description}</p>
+          <p className="text-xs break-words text-muted-foreground">{description}</p>
         ) : null}
       </div>
     </CardContent>

@@ -134,7 +134,7 @@ export function TutorDashboardView() {
 
       <section
         aria-label="Your totals"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+        className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"
       >
         <StatCard
           label="Published"
@@ -174,15 +174,16 @@ export function TutorDashboardView() {
           icon={Download}
           tone="success"
           href="/tutor/resources"
+          className="col-span-2 md:col-span-1"
         />
       </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          <Card>
+        <div className="min-w-0 space-y-4 lg:col-span-2">
+          <Card className="rounded-xl border border-border bg-card shadow-none ring-0">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Download className="size-4 text-primary" aria-hidden />
+              <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+                <Download className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
                 Most downloaded resources
               </CardTitle>
               <CardDescription>Your published work, ranked by downloads.</CardDescription>
@@ -195,7 +196,7 @@ export function TutorDashboardView() {
               ) : (
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {report.top_resources.slice(0, 4).map((resource) => (
-                    <li key={resource.id}>
+                    <li key={resource.id} className="min-w-0">
                       <DashboardResourceCard
                         resource={resource}
                         href={`/tutor/resources/${resource.id}`}
@@ -207,9 +208,11 @@ export function TutorDashboardView() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="rounded-xl border border-border bg-card shadow-none ring-0">
             <CardHeader>
-              <CardTitle>Your recent activity</CardTitle>
+              <CardTitle className="font-display text-2xl font-normal tracking-tight text-foreground">
+                Your recent activity
+              </CardTitle>
               <CardDescription>Uploads, submissions and downloads you triggered.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -219,7 +222,7 @@ export function TutorDashboardView() {
                 <ul className="divide-y divide-border">
                   {report.recent_activity.map((entry) => (
                     <li key={entry.id} className="space-y-0.5 py-2 first:pt-0 last:pb-0">
-                      <p className="text-sm">{entry.message}</p>
+                      <p className="text-sm break-words">{entry.message}</p>
                       <p className="text-xs text-muted-foreground">
                         {formatDateTime(entry.created_at)}
                       </p>
@@ -231,7 +234,7 @@ export function TutorDashboardView() {
           </Card>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <UpcomingActivities
             classes={report.upcoming_classes}
             assessments={report.upcoming_assessments}
@@ -246,10 +249,10 @@ export function TutorDashboardView() {
             description="The pages you use every teaching day."
           />
 
-          <Card>
+          <Card className="rounded-xl border border-border bg-card shadow-none ring-0">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <FolderOpen className="size-4 text-primary" aria-hidden />
+              <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+                <FolderOpen className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
                 Assigned subjects
               </CardTitle>
               <CardDescription>You can only upload to these.</CardDescription>

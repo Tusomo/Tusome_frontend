@@ -74,12 +74,12 @@ export function DashboardHero({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 lg:flex-col lg:items-end">
-          <div className="flex items-center gap-2.5">
+        <div className="flex w-full flex-wrap items-center gap-2.5 lg:w-auto lg:flex-col lg:items-end">
+          <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
             <Button
               asChild
               size="default"
-              className="h-9 rounded-lg bg-[#15B54D] px-4 text-sm font-semibold text-white hover:bg-[#12A043]"
+              className="h-9 flex-1 rounded-lg bg-[#15B54D] px-4 text-sm font-semibold text-white hover:bg-[#12A043] sm:flex-initial"
             >
               <Link href="/student/resources">
                 <LibraryBig className="size-4" strokeWidth={1.75} aria-hidden />
@@ -90,7 +90,7 @@ export function DashboardHero({
               asChild
               size="default"
               variant="outline"
-              className="h-9 rounded-lg border-border bg-background px-4 text-sm font-medium text-foreground hover:border-[#15B54D]/60 hover:bg-muted/50"
+              className="h-9 flex-1 rounded-lg border-border bg-background px-4 text-sm font-medium text-foreground hover:border-[#15B54D]/60 hover:bg-muted/50 sm:flex-initial"
             >
               <Link href="/student/profile">
                 <UserCog className="size-4 text-foreground" strokeWidth={1.75} aria-hidden />

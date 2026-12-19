@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Structured revision for secondary school: notes, past papers, marked feedback and one plan that covers it all.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#1565c0",
+    background_color: "#eaf6ed",
+    theme_color: "#13502D",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

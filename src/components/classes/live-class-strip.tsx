@@ -25,10 +25,10 @@ export function LiveClassStrip({ classes }: { classes: DashboardClassRow[] }) {
   if (classes.length === 0) return null;
 
   return (
-    <Card className="border-destructive/30 bg-destructive/5">
+    <Card className="rounded-xl border border-destructive/30 bg-destructive/5 shadow-none ring-0">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Radio className="size-4 text-destructive" aria-hidden />
+        <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+          <Radio className="size-5 text-destructive" strokeWidth={1.75} aria-hidden />
           Happening now
         </CardTitle>
         <CardDescription>
@@ -39,11 +39,11 @@ export function LiveClassStrip({ classes }: { classes: DashboardClassRow[] }) {
         {classes.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col gap-3 rounded-lg border border-border bg-background p-3 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-lg border border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="truncate text-sm font-medium">{item.title}</p>
+                <p className="text-sm font-medium break-words sm:truncate">{item.title}</p>
                 <Badge variant="destructive">Live</Badge>
                 {item.level ? <Badge variant="outline">{item.level}</Badge> : null}
               </div>

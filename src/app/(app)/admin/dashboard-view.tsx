@@ -129,7 +129,7 @@ export function AdminDashboardView() {
 
       <section
         aria-label="Key totals"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
+        className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6"
       >
         <StatCard
           label="Live classes"
@@ -181,11 +181,11 @@ export function AdminDashboardView() {
       </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          <Card>
+        <div className="min-w-0 space-y-4 lg:col-span-2">
+          <Card className="rounded-xl border border-border bg-card shadow-none ring-0">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BookOpen className="size-4 text-primary" aria-hidden />
+              <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+                <BookOpen className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
                 Subject coverage
               </CardTitle>
               <CardDescription>Published resources per active subject.</CardDescription>
@@ -228,10 +228,10 @@ export function AdminDashboardView() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="rounded-xl border border-border bg-card shadow-none ring-0">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Activity className="size-4 text-primary" aria-hidden />
+              <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+                <Activity className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
                 Recent activity
               </CardTitle>
               <CardDescription>Every moderation and account change is logged.</CardDescription>
@@ -248,7 +248,7 @@ export function AdminDashboardView() {
                 <ul className="divide-y divide-border">
                   {report.recent_activity.map((entry) => (
                     <li key={entry.id} className="space-y-0.5 py-2 first:pt-0 last:pb-0">
-                      <p className="text-sm">{entry.message}</p>
+                      <p className="text-sm break-words">{entry.message}</p>
                       <p className="text-xs text-muted-foreground">
                         {entry.actor} · {formatDateTime(entry.created_at)}
                       </p>
@@ -260,11 +260,11 @@ export function AdminDashboardView() {
           </Card>
         </div>
 
-        <div className="space-y-4">
-          <Card>
+        <div className="min-w-0 space-y-4">
+          <Card className="rounded-xl border border-border bg-card shadow-none ring-0">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-brand-gold" aria-hidden />
+              <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+                <ShieldCheck className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
                 Needs attention
               </CardTitle>
               <CardDescription>Queues that unblock students and tutors.</CardDescription>
@@ -277,10 +277,10 @@ export function AdminDashboardView() {
                       href={item.href}
                       className="flex items-center justify-between gap-3 py-2 text-sm hover:text-primary"
                     >
-                      <span>{item.label}</span>
+                      <span className="min-w-0 truncate">{item.label}</span>
                       <Badge
                         variant={item.count > 0 ? "default" : "outline"}
-                        className="tabular-nums"
+                        className="shrink-0 tabular-nums"
                       >
                         {item.count}
                       </Badge>
@@ -296,10 +296,10 @@ export function AdminDashboardView() {
             description="The shortcuts that clear a queue."
           />
 
-          <Card>
+          <Card className="rounded-xl border border-border bg-card shadow-none ring-0">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CalendarDays className="size-4 text-primary" aria-hidden />
+              <CardTitle className="flex items-center gap-2 font-display text-2xl font-normal tracking-tight text-foreground">
+                <CalendarDays className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
                 Last 7 days
               </CardTitle>
               <CardDescription>Fresh activity across the platform.</CardDescription>

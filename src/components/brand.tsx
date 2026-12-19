@@ -25,15 +25,15 @@ export function GraduationCapMark({
     >
       <path
         d="M16 2L2 8.5L16 15L30 8.5L16 2Z"
-        fill={inverted ? "#FFFFFF" : "#13502D"}
+        className={inverted ? "fill-white" : "fill-[#13502D] dark:fill-[#22C55E]"}
       />
       <path
         d="M7 11.8V18.5C10 17.2 13 16.5 16 16.5C19 16.5 22 17.2 25 18.5V11.8L16 16L7 11.8Z"
-        fill={inverted ? "#DDF2E3" : "#15B54D"}
+        className={inverted ? "fill-[#DDF2E3]" : "fill-[#15B54D] dark:fill-[#86EFAC]"}
       />
       <path
         d="M5 10V15"
-        stroke={inverted ? "#FFFFFF" : "#13502D"}
+        className={inverted ? "stroke-white" : "stroke-[#13502D] dark:stroke-[#22C55E]"}
         strokeWidth="1.8"
         strokeLinecap="round"
       />

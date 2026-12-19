@@ -30,7 +30,7 @@ export function PageHeader({ eyebrow, title, description, actions }: PageHeaderP
           ) : null}
         </div>
         {actions ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:border-l sm:border-border sm:pl-6">
+          <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:border-l sm:border-border sm:pl-6">
             {actions}
           </div>
         ) : null}

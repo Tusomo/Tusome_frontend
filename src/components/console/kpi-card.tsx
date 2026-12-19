@@ -40,26 +40,26 @@ export function KpiCard({
   className,
 }: KpiCardProps) {
   const content = (
-    <CardContent className="space-y-3 p-4">
+    <CardContent className="min-w-0 space-y-3 p-3.5 sm:p-4">
       <div className="flex items-center justify-between gap-2">
-        <Icon className="size-5 text-foreground" strokeWidth={1.75} aria-hidden />
+        <Icon className="size-5 shrink-0 text-foreground" strokeWidth={1.75} aria-hidden />
         {href ? (
           <ArrowUpRight
-            className="size-4 text-muted-foreground/60 transition-colors group-hover/card:text-[#15B54D]"
+            className="size-4 shrink-0 text-muted-foreground/60 transition-colors group-hover/card:text-[#15B54D]"
             strokeWidth={1.75}
             aria-hidden
           />
         ) : null}
       </div>
-      <div>
+      <div className="min-w-0">
         <p className="font-display text-3xl leading-none tracking-tight text-foreground tabular-nums">
           {value}
         </p>
-        <p className="mt-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        <p className="mt-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase sm:text-xs">
           {label}
         </p>
       </div>
-      {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+      {hint ? <p className="text-xs break-words text-muted-foreground">{hint}</p> : null}
     </CardContent>
   );
 

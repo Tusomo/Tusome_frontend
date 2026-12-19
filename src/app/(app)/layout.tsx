@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
+import Link from "next/link";
 import { redirect, unstable_rethrow } from "next/navigation";
 
 import { AppSidebar } from "@/components/app/app-sidebar";
@@ -8,6 +9,7 @@ import { GlobalSearch } from "@/components/app/global-search";
 import { NotificationBell } from "@/components/app/notification-bell";
 import { ConsoleServiceUnavailable } from "@/components/app/service-unavailable";
 import { UserMenu } from "@/components/app/user-menu";
+import { GraduationCapMark } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { BackendUnavailableError } from "@/lib/api/backend";
@@ -64,14 +66,21 @@ async function AuthenticatedShell({ children }: { children: ReactNode }) {
   return (
     <>
       <AppSidebar roleSlugs={user.role_slugs} />
-      <SidebarInset className="bg-sr-tint">
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger aria-label="Toggle navigation" className="-ml-1" />
+      <SidebarInset className="min-w-0 overflow-x-clip bg-sr-tint">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-background/95 px-3 backdrop-blur sm:gap-3 sm:px-6">
+          <SidebarTrigger aria-label="Toggle navigation" className="-ml-1 shrink-0" />
+          <Link
+            href="/"
+            aria-label="Tusome — go to landing page"
+            className="inline-flex shrink-0 items-center rounded-md p-1 transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-[#15B54D]/45 focus-visible:outline-none md:hidden"
+          >
+            <GraduationCapMark className="h-7 w-8" />
+          </Link>
           <span className="hidden h-6 w-px shrink-0 bg-border sm:block" aria-hidden />
           <div className="min-w-0 max-w-md flex-1">
             <GlobalSearch action={searchTarget} />
           </div>
-          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
             <NotificationBell />
             <ThemeToggle />
             <UserMenu user={user} />
@@ -79,7 +88,7 @@ async function AuthenticatedShell({ children }: { children: ReactNode }) {
         </header>
 
         {/* SidebarInset already renders the page's single <main> landmark. */}
-        <div className="w-full flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</div>
+        <div className="w-full min-w-0 flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8">{children}</div>
 
         <footer className="border-t border-border/60 px-4 py-4 sm:px-6 lg:px-8">
           <p className="text-xs text-muted-foreground">
